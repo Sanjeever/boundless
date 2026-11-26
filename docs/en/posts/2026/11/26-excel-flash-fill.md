@@ -1,5 +1,5 @@
 ---
-title: Fill One Cell, Guess the Column: How Excel's Flash Fill Works
+title: "Fill One Cell, Guess the Column: How Excel's Flash Fill Works"
 date: 2026-11-26
 tags:
   - Excel
