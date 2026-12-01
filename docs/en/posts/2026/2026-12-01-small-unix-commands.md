@@ -43,6 +43,10 @@ The empty spaces in `for (;;)` leave the loop with no stopping condition. Round 
 
 In 2015, GNU coreutils gave its own `yes` a buffer. Speed hardly matters when you’re answering a few prompts, but you might also want a few gigabytes of repeating text as test input. Profiling showed how much time the program spent measuring the same strings and copying the same bytes. Each line was identical. Why assemble it all over again? Pack a buffer with whole lines once, and the same block can go out as often as you like. [GNU’s optimization commit](https://github.com/coreutils/coreutils/commit/35217221c211f3116f374f305654462195aa634a)
 
+In 2021, Robert Henry left a comment on that commit. “You're kidding. I practically watched Bill Joy write the first version of yes. 3 lines, 5 minutes, problem solved.” [Henry’s comment](https://github.com/coreutils/coreutils/commit/35217221c211f3116f374f305654462195aa634a#commitcomment-49276569)
+
+The benchmark in the commit runs `yes >/dev/null`. At least we can throw the `y`s away faster now.
+
 You can still see the idea in the block-writing loop in GNU’s `yes.c`. [GNU yes.c](https://github.com/coreutils/coreutils/blob/ec239f7ff4ba5d118ff1f47b5a1dd414b8b68721/src/yes.c)
 
 ```c

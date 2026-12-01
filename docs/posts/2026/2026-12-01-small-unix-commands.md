@@ -43,6 +43,10 @@ for (;;)
 
 到了 2015 年，GNU coreutils 给自己的 `yes` 加了一块缓冲区。替人按几下回车，快慢无所谓。要用它生成大批测试数据，速度就值得一量。开发者测了测，发现程序花了不少工夫反复量字符串长度、搬运相同的字节。既然每一行都一样，何必每次从头拼？把许多行预先排好，一遍遍送出同一块就行。[GNU 当年的优化提交](https://github.com/coreutils/coreutils/commit/35217221c211f3116f374f305654462195aa634a)
 
+2021 年，Robert Henry 在这条提交下留了句话：「你逗我呢。我差不多是看着 Bill Joy 写出第一版 yes 的。三行，五分钟，问题解决。」[评论原文](https://github.com/coreutils/coreutils/commit/35217221c211f3116f374f305654462195aa634a#commitcomment-49276569)
+
+再看提交里测速用的那条命令，`yes >/dev/null`。这下好了，连扔掉 `y` 都快多了。
+
 今天翻开 GNU 的 `yes.c`，还能在按块写出的分支里看到这个主意。[GNU 的 yes.c](https://github.com/coreutils/coreutils/blob/ec239f7ff4ba5d118ff1f47b5a1dd414b8b68721/src/yes.c)
 
 ```c
