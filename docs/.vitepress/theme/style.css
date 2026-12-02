@@ -334,6 +334,10 @@ hr.head-rule {
   border-radius: var(--boundless-radius);
 }
 
+.vp-doc div[class*='language-'] + div[class*='language-'] {
+  margin-block-start: 16px;
+}
+
 .vp-doc img {
   cursor: zoom-in;
   box-shadow: var(--boundless-media-shadow);
