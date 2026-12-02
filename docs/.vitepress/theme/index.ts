@@ -19,6 +19,7 @@ import ProjectIndex from './components/ProjectIndex.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 import FooterStats from './components/FooterStats.vue'
 import SelectionTools from './components/SelectionTools.vue'
+import LinkPreview from './components/LinkPreview.vue'
 import { startDeployUpdateNotifier } from './utils/deployVersion'
 
 export default {
@@ -36,7 +37,13 @@ export default {
         frontmatter.value.aside === false ? articleTop() : null,
         h(Comment),
       ],
-      'doc-top': () => [h(ImageViewer), h(SelectionTools)],
+      'doc-top': () => [
+        h(ImageViewer),
+        h(SelectionTools),
+        /(^|\/)posts\//.test(page.value.relativePath)
+          ? h(LinkPreview, { key: page.value.relativePath })
+          : null,
+      ],
       'aside-top': () => h(GoBack),
       'aside-outline-after': articleTop,
       'layout-bottom': () => h(FooterStats),
