@@ -1,44 +1,74 @@
 ---
-title: Integrating IEPay for WeChat Mini Program Payments
+title: 'WeChat Mini Program Payments with IEPay: What Actually Works'
 date: 2026-12-02
 tags:
   - WeChat Mini Programs
   - Payments
   - New Zealand
-description: Use IEPay V2 to start WeChat Mini Program payments and V3 to check and refund them, with a real order that shows how the surcharge and refund add up.
+description: Tested notes on integrating New Zealand gateway IEPay for WeChat Mini Program payments, bypassing V3 prepayment in favor of V2 prepayment paired with V3 query and refund.
 outline: deep
 aside: true
 ---
 
-# Integrating IEPay for WeChat Mini Program Payments
+# WeChat Mini Program Payments with IEPay: What Actually Works
 
 <!-- DESC SEP -->
 
-Use IEPay V2 to start WeChat Mini Program payments and V3 to check and refund them, with a real order that shows how the surcharge and refund add up.
+Tested notes on integrating New Zealand gateway IEPay for WeChat Mini Program payments, bypassing V3 prepayment in favor of V2 prepayment paired with V3 query and refund.
 
 <!-- DESC SEP -->
 
-My WeChat receipt showed NZ\$2.54 for an order of avocados. Back in the Mini Program, the order still said “Awaiting payment.”
+When a WeChat Mini Program settles in NZD for a New Zealand business, you cannot sign up for a domestic mainland China WeChat Pay merchant account directly and have to go through a local acquirer. [IEPay](https://mypaynz.com/) is a common local gateway: buyers pay in RMB inside WeChat, merchants settle in NZD, and WeChat Mini Program payments use payment type `IE0026`.
 
-I checked the server logs. The payment notification had come in, and IEPay’s status check said the transaction was paid. Then I noticed the two amounts. Our order was for 250 cents. IEPay had charged 254. The amount check failed, so the order stayed where it was.
+The flow itself is standard. The Mini Program signs the user in to fetch an `openid` and passes it to your backend. Your backend calls IEPay to create a prepayment and returns WeChat payment parameters so the client can open the payment sheet via [`wx.requestPayment`](https://pay.wechatpay.cn/doc/v3/merchant/4012791898). Once paid, IEPay sends an async callback to your backend, and your backend queries IEPay to verify the transaction.
 
-That was further than I’d got a few days earlier. Back then, I’d tap “Pay with WeChat,” the button would turn grey, and nothing else would happen.
+The trouble is the API itself. **Follow IEPay's docs and put everything on V3, and the WeChat payment sheet will never open.** The setup that actually works is **V2 for prepayment, and V3 for status queries and refunds**:
 
-## Getting the WeChat payment screen to open
+| Action             | Version | Endpoint                                   | Method & Payload                           | Signature                                                                               |
+| ------------------ | ------- | ------------------------------------------ | ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Create prepayment  | V2      | `https://a.mypaynz.com/wechatApi/mini_pay` | `POST` `application/x-www-form-urlencoded` | MD5                                                                                     |
+| Query transaction  | V3      | `https://mypaynz.com/api/v3/query`         | `GET` query string                         | SHA256                                                                                  |
+| Refund transaction | V3      | `https://mypaynz.com/api/v3/refund`        | `POST` `multipart/form-data`               | SHA256                                                                                  |
+| Async callback     | Shared  | Your `notify_url`                          | `GET` query string                         | Per [callback docs](https://docs.mypaynz.com/1-rest-api/7-callback/#other-paytypes)     |
 
-When I first wrote to IEPay, they found the merchant hadn’t applied to link the Mini Program’s AppID. They submitted the application for us and wrote back when WeChat showed the link was in place. I tried the standard IEPay V3 order endpoint again and still couldn’t get usable payment parameters.
+V2 and V3 do not even share a domain: prepayment hits `a.mypaynz.com`, while query and refund hit `mypaynz.com`. Three endpoints manage to use three different payload encodings and two signature algorithms, so keep the client code strictly separated.
 
-Then I tried `POST https://a.mypaynz.com/wechatApi/mini_pay`. It’s in the V2 section of IEPay’s docs, where the sample success response still says `coming soon`. I switched endpoints and tried again with the same Mini Program and merchant account. This time the payment screen opened. [IEPay Mini Program payment creation](https://docs.mypaynz.com/1-rest-api/5-transaction/#wechat-mini-program-create-transaction)
+## Unbound AppID? V3 just throws HTTP 500
 
-V2 prepayment uses `application/x-www-form-urlencoded`. We sent `pay_type=IE0026`, the amount in whole cents as `total_fee`, the merchant ID, `out_trade_no`, `appid`, `openid`, and `notify_url`. Our request also included `version=v1`. To sign it, sort the fields by name, join their original values as `key=value&...`, append the API key, and take the MD5 digest. [IEPay signing instructions](https://docs.mypaynz.com/1-rest-api/1-authentication/)
+With the merchant ID and API key ready, we built a request from the [V3 transaction docs](https://docs.mypaynz.com/1-rest-api/4-transaction/) and called `POST https://mypaynz.com/api/v3/payment`. The gateway threw back `HTTP 500` with `{"message":"Server Error"}`. Querying `/api/v3/query` with the same order reference returned error code `107` and `Data not exist.`.
 
-The `appid` in the request has to match both the app linked to IEPay and the Mini Program build you’re testing. Get the buyer’s `openid` by signing them in to that same Mini Program. The app needs to reach your backend, and IEPay needs to reach `notify_url` over the public internet.
+Guessing request fields against a generic 500 gets nowhere. We emailed IEPay support with the merchant ID, payment type `IE0026`, Mini Program AppID, order reference, NZD 2.00 amount, and exact UTC timestamp. Support replied the next morning that the Mini Program AppID binding application had never been filed with WeChat. They submitted it on our behalf and quoted 3 to 5 business days; WeChat finished the binding by the next morning.
 
-The response came back with `code` set to `200`. Inside `data` was `appId`, along with the fields for `wx.requestPayment` (`timeStamp`, `nonceStr`, `package`, `signType`, and `paySign`). The backend checks `appId` and leaves the `prepay_id=` prefix in `package`. [WeChat Mini Program payment parameters](https://pay.wechatpay.cn/doc/v3/merchant/4012791898)
+Before debugging code against 500s, have IEPay confirm that `IE0026` is active and that your Mini Program AppID is bound on WeChat's side. Keep the `appid` in your request, the AppID registered with IEPay, and the Mini Program build under test identical, and fetch `openid` from that same Mini Program. Your test build also needs access to your backend, and IEPay needs public internet access to `notify_url`.
 
-::: details V2 prepayment form and response
+## V3 omits pay_param, while the working V2 doc says "coming soon"
 
-The examples use the amounts from the avocado order, with placeholder merchant and transaction IDs, user identifiers, and signatures. Calculate `sign` from your actual request fields and merchant API key.
+Open the V3 create-transaction doc and you will see `openid` and `mini_appid` right in the parameter table, marked `ONLY required when pay_type is WeChat Mini`. Anyone reading that page will start with V3.
+
+Once the AppID binding cleared, we retried `/api/v3/payment` with the same NZD 2.00 test order. The 500 disappeared, the request succeeded, and `/api/v3/query` showed the order as `Unpay`. **The response still had no `pay_param` for opening WeChat's payment sheet**, and `/api/v3/query` did not return it either. Without those parameters, nothing opens on the client. On top of that, we sent `amount=200`, yet the query returned `203`.
+
+We emailed support with the order reference, retry timestamp, and two specific questions: was the extra 3 cents a surcharge and which field should we reconcile against, and how do we retrieve `pay_param` for an existing unpaid order so a buyer can retry?
+
+Four hours later, this arrived:
+
+> You can visit the website https://docs.mypaynz.com/. For technical questions, please refer to this website.
+
+I went back through that exact site. The V3 docs never say Mini Program prepayment lacks payment parameters. The endpoint that actually returns them sits under V2 as [WeChat Mini Program Create Transaction](https://docs.mypaynz.com/1-rest-api/5-transaction/#wechat-mini-program-create-transaction) at `POST https://a.mypaynz.com/wechatApi/mini_pay`, where every code example and the success response sample read `coming soon`.
+
+| Time           | From          | Summary                                                                                                         |
+| -------------- | ------------- | --------------------------------------------------------------------------------------------------------------- |
+| 30 Nov, 17:31  | Us            | Sent merchant info, order ref, NZD 2.00 amount, and UTC time; reported HTTP 500 on `/api/v3/payment` and 107    |
+| 1 Dec, 10:05   | IEPay Support | Found no Mini Program AppID binding application on file; submitted it to WeChat and quoted 3–5 business days    |
+| 2 Dec, 10:30   | IEPay Support | Confirmed WeChat backend showed binding complete                                                                |
+| 2 Dec, 11:41   | Us            | Retried and saw order created without `pay_param` and amount bumped 200 to 203; asked about reconciliation/retry |
+| 2 Dec, 16:00   | IEPay Support | Replied with `https://docs.mypaynz.com/` and pointed technical questions to the docs                            |
+| 2 Dec, 17:56   | Us            | Got V2 prepayment + V3 query/refund working via live testing, completed a payment and refund, and closed out    |
+
+With the docs blank, we tested the V2 contract directly. `POST https://a.mypaynz.com/wechatApi/mini_pay` takes `application/x-www-form-urlencoded` with header `X-Requested-With: XMLHttpRequest`. The form fields are `mid`, `out_trade_no`, integer cents in `total_fee`, `pay_type=IE0026`, `appid`, `openid`, `goods`, `goods_detail`, `notify_url`, `return_url`, `expired`, and `version=v1`. Sign it per [IEPay's authentication docs](https://docs.mypaynz.com/1-rest-api/1-authentication/) by sorting fields alphabetically, joining raw values as `key=value&...`, appending the API key, and hashing with MD5.
+
+A successful call returns `code: 200` and a `data` object containing `appId` plus `timeStamp`, `nonceStr`, `package`, `signType`, and `paySign` for `wx.requestPayment`. Verify that `appId` matches your Mini Program, keep the `prepay_id=` prefix inside `package`, and pass the five fields to the client. With the same merchant and Mini Program, switching to this endpoint popped the WeChat payment sheet open on the first try.
+
+::: details Tested V2 prepayment request and response
 
 ```bash
 curl 'https://a.mypaynz.com/wechatApi/mini_pay' \
@@ -72,31 +102,23 @@ curl 'https://a.mypaynz.com/wechatApi/mini_pay' \
 }
 ```
 
-Pass the `signType` and `paySign` from `data` to WeChat when opening the payment screen.
-
 :::
 
-The first time the payment screen opened, I closed it and tapped Pay again. It opened a second time using the parameters we’d saved from the original prepayment request. The backend had checked the original transaction with V3’s `GET /api/v3/query`. That response had no fields for opening the payment screen.
+To let buyers retry unpaid orders, persist `data` in your own database on the first prepayment call. We tested closing the payment sheet and tapping Pay again; because `/api/v3/query` never returns payment parameters, retries depend on what you saved. When a buyer retries, call V3 query first to verify the amount, unpaid status, and expiry, then hand back the saved parameters.
 
-We kept that split. **V2 for prepayment, V3 for status checks and refunds.** When the buyer tries again, the backend checks that the amount matches and the original transaction is still unpaid and unexpired before handing back the saved parameters. We sign the V3 status and refund requests with SHA256. [IEPay V3 transaction API](https://docs.mypaynz.com/1-rest-api/4-transaction/)
+## New Zealand payment surcharges break naive amount checks
 
-## The extra four cents
+Once the payment sheet opens, the 200-vs-203 discrepancy shows up immediately.
 
-The merchant’s IEPay rate was 1.5%, and the shop chose to pass the fee on to the buyer. On 250 cents, that comes to 3.75 cents. Four extra cents showed up on the WeChat receipt.
+In mainland China, scanning a WeChat QR code usually charges the quoted price while merchants absorb [WeChat Pay's processing fee](https://pay.wechatpay.cn/static/applyment_guide/applyment_detail_public.shtml). In New Zealand, passing channel fees on to shoppers as a _payment surcharge_ is routine—tapping a debit card often costs extra while inserting it via EFTPOS avoids the fee. New Zealand's [Commerce Commission guidance on payments](https://www.comcom.govt.nz/regulated-industries/retail-payments/making-and-accepting-payments/) recommends offering a surcharge-free option and folding unavoidable online fees into the upfront total.
 
-I’m used to scanning a QR code in China and paying the price I was quoted. WeChat Pay charges merchants a fee on transactions, too. As a shopper, I rarely see it itemised. [WeChat Pay’s merchant onboarding guide](https://pay.wechatpay.cn/static/applyment_guide/applyment_detail_public.shtml)
+This merchant's IEPay rate is 1.5%, passed on to the buyer. On the NZD 2.00 test order from our email, 1.5% adds 3 cents, giving `data.amount: 203`. On a live NZD 2.50 avocado order, 250 cents × 1.5% equals 3.75 cents, and WeChat charged NZD 2.54. Both the callback and V3 query confirmed payment, yet the order stayed stuck in "Awaiting payment" because our backend compared the local 250-cent principal against the gateway's 254 cents.
 
-Some New Zealand shops list the extra cost of a payment method as a _payment surcharge_. At the same terminal, tapping a debit card may cost extra, while inserting it and choosing EFTPOS can often avoid the fee. New Zealand’s Commerce Commission recommends offering a surcharge-free option and including any unavoidable online fees in the total price shown up front. [New Zealand Commerce Commission guidance on payments](https://www.comcom.govt.nz/regulated-industries/retail-payments/making-and-accepting-payments/)
+Keep sending the order principal `250` in V2 `total_fee`. IEPay adds the surcharge itself, and your checkout screen discloses the expected total upfront. Store the order principal and expected charge separately. When the `GET` callback arrives, verify the signature, call the [V3 query endpoint](https://docs.mypaynz.com/1-rest-api/4-transaction/#query-transaction) to match `out_trade_no`, `pay_type`, and `data.amount` against the expected charge, update the order idempotently, and respond with plain-text `SUCCESS`.
 
-Back in the code, `total_fee` still goes out as `250`. IEPay adds the four cents, and our checkout shows the buyer what they’ll pay. I store the order amount and the expected charge separately, then compare the expected charge with `data.amount` from the V3 status check. That gives me 254 to compare with 254.
+Top-level `success: true` and `status: true` in the V3 query response only mean the lookup succeeded; actual payment state lives in `data.status`, where `0` is unpaid and `1` is paid. Our backend computes the surcharge in decimal arithmetic with Java's [`RoundingMode.HALF_UP`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/RoundingMode.html#HALF_UP). At 3.75 cents, half-up and ceiling both yield 4 cents; testing a NZD 2.30 order, where 1.5% is 3.45 cents, will show which rule IEPay actually applies.
 
-The code uses decimal arithmetic and rounds to the nearest cent with `HALF_UP`. At 3.75 cents, rounding to the nearest cent and always rounding up both give four cents. This order can’t tell me which rule IEPay uses. A NZ\$2.30 order at 1.5% would give 3.45 cents before rounding, or three cents by the first rule and four by the second. That’s an amount I’d try next time. [Java rounding modes](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/RoundingMode.html#HALF_UP)
-
-IEPay sends WeChat payment notifications as GET requests. The backend verifies the signature, then checks the transaction with IEPay and matches the order reference, payment method, and amount. When the V3 response has `success` and `status` both set to `true` at the top level, the status check succeeded. The payment state is inside `data.status`, where `0` means unpaid and `1` means paid. Once the backend has confirmed and recorded the payment, it replies with plain-text `SUCCESS`. A repeated notification leaves the existing payment record in place. [IEPay callback documentation](https://docs.mypaynz.com/1-rest-api/7-callback/#other-paytypes) · [IEPay transaction query response](https://docs.mypaynz.com/1-rest-api/4-transaction/#query-transaction)
-
-::: details V3 transaction query and response
-
-The GET request puts its parameters in the URL query string. This example shows the response after payment.
+::: details V3 query request and response
 
 ```bash
 curl --get 'https://mypaynz.com/api/v3/query' \
@@ -126,11 +148,13 @@ curl --get 'https://mypaynz.com/api/v3/query' \
 
 :::
 
-## How much comes back on a full order refund?
+## V3 refunds switch to multipart/form-data, and skip the surcharge
 
-After fixing the amount check, I placed another avocado order at the same price. I paid, then asked for a full order refund. We sent 250 cents as `amount` to V3’s `POST /api/v3/refund` using `multipart/form-data`. About half a minute later, the status check showed `refunded_amount` of 250. The backend marked the order as refunded and returned the items to stock. [IEPay V3 refund API](https://docs.mypaynz.com/1-rest-api/4-transaction/#refund-transaction)
+After fixing amount matching, we placed another NZD 2.50 order charged at NZD 2.54 to test refunds.
 
-::: details V3 refund form and responses
+The [V3 refund endpoint](https://docs.mypaynz.com/1-rest-api/4-transaction/#refund-transaction) `POST https://mypaynz.com/api/v3/refund` keeps SHA256 signing but switches the body to `multipart/form-data`. Sending `amount=250` immediately returned `error_code: 0` and `data.status: 2`. Half a minute later, V3 query reported `refunded_amount: 250`, and our backend marked the order refunded and restored stock. Refunds completed after settlement return `data.status: 4`.
+
+::: details V3 refund request and responses
 
 ```bash
 curl 'https://mypaynz.com/api/v3/refund' \
@@ -142,7 +166,7 @@ curl 'https://mypaynz.com/api/v3/refund' \
   --form 'sign_type=SHA256'
 ```
 
-The refund submission returned `error_code=0` and `data.status=2`. The excerpt shows the fields we could confirm from the logs.
+Submit response:
 
 ```json
 {
@@ -155,7 +179,7 @@ The refund submission returned `error_code=0` and `data.status=2`. The excerpt s
 }
 ```
 
-The backend then used the V3 query to confirm the refund by reading `refunded_amount`. This excerpt shows a refund completed before settlement. A refund completed after settlement has `data.status` set to `4`.
+Query excerpt after refund before settlement:
 
 ```json
 {
@@ -169,10 +193,6 @@ The backend then used the V3 query to confirm the refund by reading `refunded_am
 
 :::
 
-The Mini Program still said “Refund in progress.” I went back to the order list and reopened the order. Only then did it say “Refunded.” I’ve since made the order page check our own backend every five seconds while it waits.
+Because settlement takes tens of seconds, the Mini Program order detail screen stayed stuck on "Refund in progress" until we backed out to the list and reopened it. Polling our own backend every 5 seconds while waiting fixed that.
 
-I paid NZ\$2.54 and got NZ\$2.50 back. The four-cent surcharge stayed on the bill. We’d asked IEPay to refund the order amount, so I’d check with the payment provider before assuming we could also refund the surcharge through that endpoint.
-
-In the backend, I know exactly what “full order refund” means. On my phone, having just paid 2.54, I’d probably expect 2.54 back. I’d put the amount next to the refund button.
-
-“Refund NZ\$2.50. The NZ\$0.04 payment surcharge stays on this order.”
+On that order, the buyer paid NZD 2.54, we refunded the 250-cent principal, and NZD 2.50 went back—leaving the 4-cent surcharge behind. We have not tested whether sending `254` refunds the surcharge as well. Showing the exact refund amount and stating that the payment surcharge is non-refundable beats slapping "Full refund" on a button and surprising buyers with 4 missing cents.

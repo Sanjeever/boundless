@@ -1,44 +1,74 @@
 ---
-title: IEPay 微信小程序支付接入指南
+title: IEPay 微信小程序支付踩坑与实测
 date: 2026-12-02
 tags:
   - 微信小程序
   - 支付
   - 新西兰
-description: 用 IEPay V2 预下单、V3 查单和退款，并用一笔实际订单说明支付附加费怎么算、整单退款退多少。
+description: 对接新西兰收单网关 IEPay 微信小程序支付的实测记录，避开不返支付参数的 V3 预下单，改用 V2 预下单配合 V3 查单和退款。
 outline: deep
 aside: true
 ---
 
-# IEPay 微信小程序支付接入指南
+# IEPay 微信小程序支付踩坑与实测
 
 <!-- DESC SEP -->
 
-用 IEPay V2 预下单、V3 查单和退款，并用一笔实际订单说明支付附加费怎么算、整单退款退多少。
+对接新西兰收单网关 IEPay 微信小程序支付的实测记录，避开不返支付参数的 V3 预下单，改用 V2 预下单配合 V3 查单和退款。
 
 <!-- DESC SEP -->
 
-微信账单上，牛油果这一单付了 NZ$2.54。回到小程序，订单还写着「待支付」。
+在新西兰做微信小程序，商品按纽币结算，申请不了国内微信支付直连商户号，只能接当地收单机构。[IEPay](https://mypaynz.com/) 是本地常用的网关，买家在微信里付人民币，商户收纽币，微信小程序对应的渠道码是 `IE0026`。
 
-我去翻后端日志。付款通知收到了，查单也是已支付。再往右看一眼，本地金额 250 分，渠道金额 254 分。这两个数不相等，订单就没往下走。
+流程本身很常规：小程序登录拿到 `openid` 传给自家后端，后端向 IEPay 预下单换回微信支付参数，前端拿去调 [`wx.requestPayment`](https://pay.wechatpay.cn/doc/v3/merchant/4012791898) 拉起收银台；付款后 IEPay 异步回调自家后端，后端再查单确认入账。
 
-能卡在这儿，已经比前几天好一点了。那会儿点「微信支付」，按钮灰下去，收银台连影子都没有。
+卡住人的地方在接口。**照着 IEPay 官方文档全套用 V3，小程序收银台根本弹不出来。** 实测跑通的方案是 **V2 预下单，V3 查单和退款**：
 
-## 收银台终于弹出来了
+| 用途         | 版本 | 接口地址                                   | 方法与格式                                    | 签名                                                                                 |
+| ------------ | ---- | ------------------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 小程序预下单 | V2   | `https://a.mypaynz.com/wechatApi/mini_pay` | `POST` `application/x-www-form-urlencoded`    | MD5                                                                                  |
+| 查单         | V3   | `https://mypaynz.com/api/v3/query`         | `GET` 查询参数                                | SHA256                                                                               |
+| 退款         | V3   | `https://mypaynz.com/api/v3/refund`        | `POST` `multipart/form-data`                  | SHA256                                                                               |
+| 异步回调     | 通用 | 自定义 `notify_url`                        | `GET` 查询参数                                | 按 [回调文档](https://docs.mypaynz.com/1-rest-api/7-callback/#other-paytypes) 验签 |
 
-第一次写信给 IEPay，他们查到商户还没提交小程序 AppID 的绑定申请，就代我们补交了。等他们回信说微信那边已经绑好，我又试了一遍。用 IEPay 的 V3 通用接口下单，还是没拿到可用的支付参数。
+V2 和 V3 连域名都不一样，预下单走 `a.mypaynz.com`，查单和退款走 `mypaynz.com`。三个接口凑齐了三种提交格式和两种签名算法，写封装的时候别混用。
 
-后来换的是另一个入口，V2 的 `POST https://a.mypaynz.com/wechatApi/mini_pay`。它就在 IEPay 文档的 V2 章节里，成功响应示例还留着一句 `coming soon`。同一个小程序、同一个商户，换到这个接口，微信收银台就弹了出来。 [IEPay 小程序预下单文档](https://docs.mypaynz.com/1-rest-api/5-transaction/#wechat-mini-program-create-transaction)
+## 没绑 AppID，V3 只甩一个 HTTP 500
 
-V2 预下单走 `application/x-www-form-urlencoded`。这次用的支付类型是 `IE0026`，`total_fee` 填整数分，还要传商户号、`out_trade_no`、`appid`、`openid` 和 `notify_url`。我们的请求也带了 `version=v1`。签名时按字段名排序，用原始值拼成 `key=value&...`，末尾接上 API 密钥，再算 MD5。 [IEPay 签名说明](https://docs.mypaynz.com/1-rest-api/1-authentication/)
+拿到商户号和密钥后，我们照着 [V3 交易文档](https://docs.mypaynz.com/1-rest-api/4-transaction/) 拼好请求去调 `POST https://mypaynz.com/api/v3/payment`。网关直接回一个 `HTTP 500`，响应体里只有 `{"message":"Server Error"}`。拿着同一个订单号去查 `/api/v3/query`，返回错误码 `107`，提示 `Data not exist.`。
 
-这里的 `appid` 要和 IEPay 绑定的、体验版实际使用的对上，`openid` 也得从这个小程序的登录拿。体验版要能访问自家后端，IEPay 则得能从公网访问 `notify_url`。
+对着一个 500 猜参数纯属浪费时间。我们把商户号、渠道码 `IE0026`、小程序 AppID、商户订单号、金额 NZD 2.00 和精确到秒的 UTC 复现时间整理好发给了 IEPay。客服第二天查出原因：商户此前压根没提交过小程序 AppID 的微信绑定申请。他们代交后说要等 3 到 5 个工作日，实际次日上午微信侧就绑好了。
 
-实际响应的 `code` 是 `200`。`data` 里有 `appId`，还有给 `wx.requestPayment` 的 `timeStamp`、`nonceStr`、`package`、`signType`、`paySign`。后端先核对 `appId`，`package` 里的 `prepay_id=` 也原样保留。 [微信小程序调起支付文档](https://pay.wechatpay.cn/doc/v3/merchant/4012791898)
+写代码联调前，先让 IEPay 确认 `IE0026` 已开通、小程序 AppID 已在微信侧完成绑定。发起请求传的 `appid`、向 IEPay 报备的 `appid` 和测试版小程序本身必须一致，`openid` 也得从这个小程序登录获取；体验版要能调通自家后端，`notify_url` 要能让 IEPay 从公网访问到。
 
-::: details V2 预下单的表单和响应
+## V3 预下单不返支付参数，能用的 V2 写着 coming soon
 
-下文示例沿用牛油果订单的金额，商户号、交易号、用户标识和签名都用示例值。发请求时，`sign` 要按实际字段和商户密钥计算。
+打开 V3 预下单文档，请求参数表里明明白白列着 `openid` 和 `mini_appid`，旁边写着 `ONLY required when pay_type is WeChat Mini`。正常人读到这里，都会直接拿 V3 下单。
+
+AppID 绑完后，我们拿那笔 NZD 2.00 的测试单重调 `/api/v3/payment`。500 消失了，接口返回下单成功，调 `/api/v3/query` 也能看到这笔状态为 `Unpay` 的交易。但**响应里没有拉起微信收银台所需的 `pay_param`**，查单接口同样不返回。没有支付参数，小程序收银台照样弹不出来。另外，提交的 `amount` 是 200 分，查单却变成了 203 分。
+
+我们把单号、复现时间和两个具体问题发给了客服：多出来的 3 分是不是附加费，对账该核对哪个字段；已经生成的未支付订单怎么拿到 `pay_param` 让买家继续付款。
+
+四个多小时后，收到这样的回复：
+
+> You can visit the website https://docs.mypaynz.com/. For technical questions, please refer to this website.
+
+顺着链接把整站文档又翻了一遍。V3 章节压根没提小程序下单拿不到支付参数，真正管用的接口藏在 V2 章节的 [WeChat Mini Program Create Transaction](https://docs.mypaynz.com/1-rest-api/5-transaction/#wechat-mini-program-create-transaction)，地址是 `POST https://a.mypaynz.com/wechatApi/mini_pay`。点进去看详情，各语言代码示例和成功响应示例全写着 `coming soon`。
+
+| 时间             | 方向       | 内容                                                                                             |
+| ---------------- | ---------- | ------------------------------------------------------------------------------------------------ |
+| 11 月 30 日 17:31 | 我方       | 附齐商户信息、单号、NZD 2.00 金额与 UTC 时间，反馈 `/api/v3/payment` 报 500、查单报 107          |
+| 12 月 1 日 10:05 | IEPay 客服 | 查出未提交小程序 AppID 绑定申请，已代交微信，预计 3 到 5 个工作日                                |
+| 12 月 2 日 10:30 | IEPay 客服 | 通知微信后台显示绑定完成                                                                         |
+| 12 月 2 日 11:41 | 我方       | 复测后单据落库但缺 `pay_param`，金额从 200 分变 203 分，追问对账字段与续付参数获取方式           |
+| 12 月 2 日 16:00 | IEPay 客服 | 甩来 `https://docs.mypaynz.com/`，称技术问题请看文档                                             |
+| 12 月 2 日 17:56 | 我方       | 自行测通 V2 预下单配 V3 查单与退款，跑完真实支付与整单退款，回信结束                             |
+
+文档留了空白，只能自己把请求试出来。`POST https://a.mypaynz.com/wechatApi/mini_pay` 走 `application/x-www-form-urlencoded`，请求头带 `X-Requested-With: XMLHttpRequest`。表单字段包括 `mid`、`out_trade_no`、按整数分计价的 `total_fee`、`pay_type=IE0026`、`appid`、`openid`、`goods`、`goods_detail`、`notify_url`、`return_url`、`expired` 和 `version=v1`。签名按 [IEPay 签名说明](https://docs.mypaynz.com/1-rest-api/1-authentication/) 把字段按字母排序，用原始值拼成 `key=value&...`，末尾直接拼上 API 密钥算 MD5。
+
+成功响应的 `code` 是 `200`，`data` 里给出 `appId` 以及 `wx.requestPayment` 需要的 `timeStamp`、`nonceStr`、`package`、`signType`、`paySign`。后端先核对 `appId` 是否与自家小程序一致，保留 `package` 里的 `prepay_id=` 前缀，把五个参数交给小程序。同一个商户、同一个小程序，换到这个接口后，微信收银台当场就弹了出来。
+
+::: details V2 预下单实测请求与响应
 
 ```bash
 curl 'https://a.mypaynz.com/wechatApi/mini_pay' \
@@ -72,31 +102,23 @@ curl 'https://a.mypaynz.com/wechatApi/mini_pay' \
 }
 ```
 
-小程序调起支付时，用响应 `data` 里的 `signType` 和 `paySign`。
-
 :::
 
-收银台第一次弹出来，我把它关了，又点了一次支付。第二次也弹了出来，靠的是第一次预下单时存下来的那组参数。后台先用 V3 的 `GET /api/v3/query` 查原交易，响应里没有调起收银台所需的字段。
+未支付订单要支持续付，后端得自己把这组参数存下来。测试时我们专门关掉收银台再点一次支付，由于 `/api/v3/query` 不返支付参数，续付全靠第一次预下单时入库的 `data`。买家再次点击支付时，先调 V3 查单确认金额对得上、订单仍未付且在有效期内，再把存好的参数发回小程序。
 
-之后我们就这么用，**V2 预下单，V3 查单和退款**。续付时查原交易，等金额对得上、交易仍未支付，而且还在有效期内，才把保存的参数交给小程序。V3 的查单和退款请求用 SHA256 签名。 [IEPay V3 交易文档](https://docs.mypaynz.com/1-rest-api/4-transaction/)
+## 新西兰的支付附加费会把对账卡死
 
-## 多出来的四分
+收银台弹出来后，紧接着就碰上前面 200 分变 203 分的问题。
 
-商户费率是 1.5%，这家店选择让买家承担。算到牛油果那一单，250 分乘以 1.5%，是 3.75 分。微信账单上多了 4 分。
+国内扫码支付通常是标价多少付多少，[微信支付向商户收取的服务费](https://pay.wechatpay.cn/static/applyment_guide/applyment_detail_public.shtml)大多由商家自己吞掉。新西兰很多店会把特定渠道的成本直接加给买家，叫 _payment surcharge_，比如线下感应刷卡要加钱，插卡走 EFTPOS 就能免掉。[新西兰商业委员会的支付说明](https://www.comcom.govt.nz/regulated-industries/retail-payments/making-and-accepting-payments/) 建议商户保留一种免附加费的付法，如果线上有避不开的手续费，提前算进总价展示出来。
 
-我熟悉的国内扫码付款，通常是说好多少钱，手机上就付多少钱。微信也向商户按交易收服务费，平时买东西很少看到它被单独列出来。 [微信支付商户接入指引](https://pay.wechatpay.cn/static/applyment_guide/applyment_detail_public.shtml)
+这家商户的 IEPay 费率是 1.5%，配置由买家承担。邮件里那笔 NZD 2.00 测试单按 1.5% 刚好加 3 分，查单 `data.amount` 就是 `203`。后来实测完整支付，下了一笔 NZD 2.50 的牛油果订单，250 分乘以 1.5% 得出 3.75 分，微信账单实扣 NZD 2.54。回调到了，查单也是已支付，订单却停在「待支付」。代码拿本地商品本金 `250` 去比对渠道返回的 `254`，金额校验直接把单拦了下来。
 
-新西兰有些店会把某种支付方式多出来的成本单列出来，叫 _payment surcharge_。比如同一张借记卡，感应一下可能要加钱，插卡走 EFTPOS 往往能省下这笔费用。当地商业委员会建议商户给买家留一种免附加费的付法，线上如果有一笔怎么付都省不掉的费用，就一开始把它算进总价。 [新西兰商业委员会的支付说明](https://www.comcom.govt.nz/regulated-industries/retail-payments/making-and-accepting-payments/)
+预下单时 `total_fee` 仍然传商品本金 `250`，IEPay 自己会在渠道侧加收附加费，前端结算页负责提前告诉买家预计实付多少。自家订单表把商品本金和预计实扣分开存。收到 IEPay 的 `GET` 回调后，先验签，再主动调 [V3 查单接口](https://docs.mypaynz.com/1-rest-api/4-transaction/#query-transaction) 核对 `out_trade_no`、`pay_type` 和 `data.amount`，拿预计实扣金额去比对 `data.amount`，幂等入账后回一行纯文本 `SUCCESS`。
 
-回到代码里，`total_fee` 还是填 `250`。IEPay 自己会加那 4 分，结算页负责提前告诉买家实付多少。我把订单本金和预计实扣分开存，用后者去比 V3 查单的 `data.amount`。这笔账该拿 254 和 254 比。
+V3 查单响应最外层的 `success: true` 和 `status: true` 只表示查单请求本身成功，付款状态要读 `data.status`，`0` 是未付，`1` 是已付。附加费计算我们在后端用十进制配合 Java 的 [`RoundingMode.HALF_UP`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/RoundingMode.html#HALF_UP) 取到分。对 3.75 分来说，四舍五入和向上取整都是 4 分，想分辨 IEPay 实际用哪一种，拿 NZD 2.30 这类算出 3.45 分的订单测一笔就清楚了。
 
-费用在代码里用十进制金额计算，按 `HALF_UP` 取到分。3.75 分四舍五入是 4 分，直接向上取整也是 4 分，这笔单分不出 IEPay 用的是哪一个。换成 NZ$2.30，按 1.5% 算出来是 3.45 分，两种取法就会分别得到 3 分和 4 分。这个金额留到下次试。 [Java 舍入规则](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/RoundingMode.html#HALF_UP)
-
-IEPay 的微信回调用 GET，后端收到后先验签，再查单核对交易号、支付方式和金额。V3 查单响应最外层的 `success` 和 `status` 都是 `true`，只说明查单成功。付款状态得往里读 `data.status`，`0` 是未付，`1` 是已付。确认入账后回一行 `SUCCESS`，同一个通知再来，订单也只更新一次。 [IEPay 回调文档](https://docs.mypaynz.com/1-rest-api/7-callback/#other-paytypes) · [IEPay 查单响应](https://docs.mypaynz.com/1-rest-api/4-transaction/#query-transaction)
-
-::: details V3 查单的请求和响应
-
-查单参数放在 GET 的 URL 查询字符串里。下面是付款成功后的响应示例。
+::: details V3 查单请求与响应
 
 ```bash
 curl --get 'https://mypaynz.com/api/v3/query' \
@@ -126,11 +148,13 @@ curl --get 'https://mypaynz.com/api/v3/query' \
 
 :::
 
-## 整单退回来多少
+## V3 退款换了表单格式，附加费也不会自动退
 
-改完金额校验，我又下了一单同样价钱的牛油果。付完，申请整单退款。V3 的 `POST /api/v3/refund` 用 `multipart/form-data` 提交，这次填的退款金额是 250 分。过了几十秒，查单里的 `refunded_amount` 也变成了 250，后台把订单标成已退款，库存退回去。 [IEPay V3 退款文档](https://docs.mypaynz.com/1-rest-api/4-transaction/#refund-transaction)
+改完金额校验后，我们又下了一笔 NZD 2.50、实付 NZD 2.54 的订单测试退款。
 
-::: details V3 退款的表单和响应
+[V3 退款接口](https://docs.mypaynz.com/1-rest-api/4-transaction/#refund-transaction) `POST https://mypaynz.com/api/v3/refund` 沿用 SHA256 签名，但请求体换成了 `multipart/form-data`。传入商品本金 `250` 分，提交响应立刻回 `error_code: 0` 和 `data.status: 2`。过了几十秒，V3 查单里的 `refunded_amount` 变成 `250`，后台据此把订单标成已退款并回补库存。如果退款发生在结算之后，`data.status` 会是 `4`。
+
+::: details V3 退款请求与响应
 
 ```bash
 curl 'https://mypaynz.com/api/v3/refund' \
@@ -142,7 +166,7 @@ curl 'https://mypaynz.com/api/v3/refund' \
   --form 'sign_type=SHA256'
 ```
 
-退款提交响应里，这次看到的关键信息是 `error_code=0` 和 `data.status=2`。响应示例只摘了日志能确认的字段。
+提交响应：
 
 ```json
 {
@@ -155,7 +179,7 @@ curl 'https://mypaynz.com/api/v3/refund' \
 }
 ```
 
-项目随后用 V3 查单确认退款，读的是 `refunded_amount`。下面是结算前已退款的查单响应节选。结算后退款完成时，`data.status` 会是 `4`。
+结算前退款完成的查单节选：
 
 ```json
 {
@@ -169,10 +193,6 @@ curl 'https://mypaynz.com/api/v3/refund' \
 
 :::
 
-小程序还停在「退款处理中」。我退回列表再点进来，才看见「已退款」。后来我让详情页在等待时每 5 秒读一次自家后台，省得买家也要出去再进来。
+退款要等几十秒才完成，小程序详情页如果不轮询，界面就会一直停在「退款处理中」，退出去再点进来才能看到「已退款」。我们后来改成等待期间每 5 秒轮询一次自家后台。
 
-这一单实付 NZ$2.54，退回 NZ$2.50。那 4 分附加费留在了账上。我们发给 IEPay 的退款申请就是订单本金，含费的 254 分能否按同样的方式退回，还得问收单方。
-
-「整单退款」几个字搁在后台，我知道指的是整笔商品款。搁在手机上，我刚付过 2.54，大概也会以为能拿回 2.54。退款按钮旁边，我想还是该写上那行小字。
-
-「退回 NZ$2.50，支付附加费 NZ$0.04 不随本单退回。」
+最后是退款金额口径。这笔单实付 NZD 2.54，按商品本金申请退回 `250` 分，买家到手 NZD 2.50，4 分附加费留在了账上。至于把含费的 `254` 直接传给退款接口能不能把附加费一起退掉，我们没测过。退款页不如直接写明实际退回金额，标清附加费不退，省得买家对着「整单退款」发现少了 4 分钱。
