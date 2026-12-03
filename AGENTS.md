@@ -16,6 +16,7 @@ Boundless（无垠）是 Sanjeev 的中英双语个人博客，线上地址为
 - `docs/en/index.md`、`docs/en/archive.md`：英文首页与归档页。
 - `docs/posts/<year>/*.md`：中文文章。
 - `docs/en/posts/<year>/*.md`：英文文章；文件名和中文文章保持一致。
+- `docs/posts/drafts/`、`docs/en/posts/drafts/`：未完成的草稿，默认不参与正式构建。
 - `docs/{about,projects,albums}.md` 及 `docs/en/` 下的对应文件：双语固定页面。
 - `docs/.vitepress/config/`：VitePress 共享配置及中英文导航、本地搜索文案。
 - `docs/.vitepress/theme/`：默认主题扩展、全局样式、Vue 组件、文章数据加载、RSS
@@ -88,6 +89,15 @@ aside: true
 - 站点启用了 clean URLs。内部链接优先写站点路径，不要添加 `.html`。
 - 图片需要有有意义的替代文本。文章图片会被全局图片预览器接管，不要为同一需求再
   实现一套 lightbox。
+
+### 草稿
+
+- 未完成或不准备发布的文章放在 `docs/posts/drafts/` 和 `docs/en/posts/drafts/`，
+  文件名沿用正式文章的规则。
+- 草稿在 `pnpm docs:dev` 中参与构建，正式构建由 `srcExclude` 排除，首页、归档和
+  RSS 也会过滤。发布时用 `git mv` 移入对应年份目录，补齐 frontmatter 后提交。
+- 草稿图片放在对应 `drafts/` 目录内，用相对路径引用。不要放进 `docs/public/`，
+  否则会随站点部署。
 
 ### 唱片数据
 
