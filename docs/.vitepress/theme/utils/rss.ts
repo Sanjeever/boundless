@@ -2,6 +2,7 @@ import path from 'node:path'
 import { writeFileSync } from 'node:fs'
 import { Feed } from 'feed'
 import { createContentLoader, type SiteConfig } from 'vitepress'
+import { shouldSkipPost } from './drafts'
 
 const hostname = 'https://sanjeev.top'
 
@@ -15,10 +16,12 @@ export async function generateRssZH(): Promise<string> {
     copyright: 'Copyright© 2025-present Sanjeev',
   })
 
-  const posts = await createContentLoader('posts/**/*.md', {
-    excerpt: true,
-    render: true,
-  }).load()
+  const posts = (
+    await createContentLoader('posts/**/*.md', {
+      excerpt: true,
+      render: true,
+    }).load()
+  ).filter(({ url }) => !shouldSkipPost(url))
 
   posts.sort((a, b) =>
     Number(+new Date(b.frontmatter.date) - +new Date(a.frontmatter.date))
@@ -63,10 +66,12 @@ export async function generateRssEN(): Promise<string> {
     copyright: 'Copyright© 2025-present Sanjeev',
   })
 
-  const posts = await createContentLoader('en/posts/**/*.md', {
-    excerpt: true,
-    render: true,
-  }).load()
+  const posts = (
+    await createContentLoader('en/posts/**/*.md', {
+      excerpt: true,
+      render: true,
+    }).load()
+  ).filter(({ url }) => !shouldSkipPost(url))
 
   posts.sort((a, b) =>
     Number(+new Date(b.frontmatter.date) - +new Date(a.frontmatter.date))

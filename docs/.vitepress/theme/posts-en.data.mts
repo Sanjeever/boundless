@@ -1,4 +1,5 @@
 import { createContentLoader } from 'vitepress'
+import { shouldSkipPost } from './utils/drafts'
 
 interface Post {
   title: string
@@ -19,7 +20,9 @@ export default createContentLoader('en/posts/**/*.md', {
   excerpt: excerptFn,
   transform(raw): Post[] {
     return raw
-      .filter(({ frontmatter }) => !!frontmatter?.title)
+      .filter(
+        ({ frontmatter, url }) => !!frontmatter?.title && !shouldSkipPost(url)
+      )
       .map(({ url, frontmatter, excerpt }) => ({
         title: frontmatter.title,
         url,

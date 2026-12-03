@@ -13,6 +13,7 @@ import {
   generateRssEN,
 } from '../theme/utils/rss'
 import { handleHeadMeta } from '../theme/utils/handleHeadMeta'
+import { srcExcludeDrafts } from '../theme/utils/drafts'
 import { search as zhSearch } from './zh'
 
 function getDeployVersion(): string {
@@ -37,6 +38,7 @@ export default defineConfig({
   lastUpdated: true,
   cleanUrls: true,
   ignoreDeadLinks: true,
+  srcExclude: srcExcludeDrafts(),
   sitemap: {
     hostname: 'https://sanjeev.top',
   },
