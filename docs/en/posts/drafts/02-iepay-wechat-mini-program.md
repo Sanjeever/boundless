@@ -5,7 +5,7 @@ tags:
   - WeChat Mini Programs
   - Payments
   - New Zealand
-description: Tested notes on integrating New Zealand gateway IEPay for WeChat Mini Program payments, bypassing V3 prepayment in favor of V2 prepayment paired with V3 query and refund.
+description: Integrating IEPay with a WeChat Mini Program, from V2 prepayment and V3 payment queries to reconciling a 203-cent refund reported as 202.99999999999997.
 outline: deep
 aside: true
 ---
@@ -14,13 +14,13 @@ aside: true
 
 <!-- DESC SEP -->
 
-Tested notes on integrating New Zealand gateway IEPay for WeChat Mini Program payments, bypassing V3 prepayment in favor of V2 prepayment paired with V3 query and refund.
+V2 prepayment got the WeChat payment sheet open. By the time we went live, we'd also worked out how to reconcile a 250-cent order that cost the buyer 254 cents and a 203-cent refund that IEPay reported as `202.99999999999997`.
 
 <!-- DESC SEP -->
 
 When a WeChat Mini Program settles in NZD for a New Zealand business, you cannot sign up for a domestic mainland China WeChat Pay merchant account directly and have to go through a local acquirer. [IEPay](https://mypaynz.com/) is a common local gateway: buyers pay in RMB inside WeChat, merchants settle in NZD, and WeChat Mini Program payments use payment type `IE0026`.
 
-The flow itself is standard. The Mini Program signs the user in to fetch an `openid` and passes it to your backend. Your backend calls IEPay to create a prepayment and returns WeChat payment parameters so the client can open the payment sheet via [`wx.requestPayment`](https://pay.wechatpay.cn/doc/v3/merchant/4012791898). Once paid, IEPay sends an async callback to your backend, and your backend queries IEPay to verify the transaction.
+The Mini Program signs the buyer in and sends their `openid` to our backend. We create the prepayment, save the WeChat payment parameters, and query IEPay for the amount due. Once the buyer confirms the amount, the Mini Program calls [`wx.requestPayment`](https://pay.wechatpay.cn/doc/v3/merchant/4012791898) to open the payment sheet. When IEPay sends its payment callback, we query the transaction again to confirm how much the buyer paid.
 
 The trouble is the API itself. **Follow IEPay's docs and put everything on V3, and the WeChat payment sheet will never open.** The setup that actually works is **V2 for prepayment, and V3 for status queries and refunds**:
 
@@ -104,19 +104,21 @@ curl 'https://a.mypaynz.com/wechatApi/mini_pay' \
 
 :::
 
-To let buyers retry unpaid orders, persist `data` in your own database on the first prepayment call. We tested closing the payment sheet and tapping Pay again; because `/api/v3/query` never returns payment parameters, retries depend on what you saved. When a buyer retries, call V3 query first to verify the amount, unpaid status, and expiry, then hand back the saved parameters.
+We tried closing the payment sheet and tapping Pay again. The V3 query didn't return the WeChat payment parameters, so we save the `data` from the first V2 prepayment. On a retry, we query the same `out_trade_no`. If the transaction is still unpaid, the amount matches the original gateway quote, and our payment record hasn't expired, we can reuse the saved parameters.
 
-## New Zealand payment surcharges break naive amount checks
+## Query IEPay for the total before opening the payment sheet
 
-Once the payment sheet opens, the 200-vs-203 discrepancy shows up immediately.
+On the 200-cent test order from our email, IEPay returned `data.amount=203`. The transaction was still `Unpay` at the time. Those 203 cents were the amount due. Later we bought NZD 2.50 worth of avocados, and the WeChat receipt showed NZD 2.54. The callback arrived and the query showed a paid transaction, yet our order still said “Awaiting payment.” Our backend had compared the 250-cent order price with the 254 cents the gateway had collected.
 
 In mainland China, scanning a WeChat QR code usually charges the quoted price while merchants absorb [WeChat Pay's processing fee](https://pay.wechatpay.cn/static/applyment_guide/applyment_detail_public.shtml). In New Zealand, passing channel fees on to shoppers as a _payment surcharge_ is routine—tapping a debit card often costs extra while inserting it via EFTPOS avoids the fee. New Zealand's [Commerce Commission guidance on payments](https://www.comcom.govt.nz/regulated-industries/retail-payments/making-and-accepting-payments/) recommends offering a surcharge-free option and folding unavoidable online fees into the upfront total.
 
-This merchant's IEPay rate is 1.5%, passed on to the buyer. On the NZD 2.00 test order from our email, 1.5% adds 3 cents, giving `data.amount: 203`. On a live NZD 2.50 avocado order, 250 cents × 1.5% equals 3.75 cents, and WeChat charged NZD 2.54. Both the callback and V3 query confirmed payment, yet the order stayed stuck in "Awaiting payment" because our backend compared the local 250-cent principal against the gateway's 254 cents.
+We first calculated the surcharge at 1.5% and rounded to the nearest cent. Later we tried rounding up. Both formulas fit those two orders, which left us guessing how IEPay calculated its fees. In production, we still round 1.5% up to the next cent for the checkout estimate. We ask IEPay for the amount due and, after payment, the amount collected.
 
-Keep sending the order principal `250` in V2 `total_fee`. IEPay adds the surcharge itself, and your checkout screen discloses the expected total upfront. Store the order principal and expected charge separately. When the `GET` callback arrives, verify the signature, call the [V3 query endpoint](https://docs.mypaynz.com/1-rest-api/4-transaction/#query-transaction) to match `out_trade_no`, `pay_type`, and `data.amount` against the expected charge, update the order idempotently, and respond with plain-text `SUCCESS`.
+**Before payment, get the quote.** Take the avocado order. We still send the order price in V2 as `total_fee=250`. As soon as we have the WeChat payment parameters, we call the [V3 query endpoint](https://docs.mypaynz.com/1-rest-api/4-transaction/#query-transaction) with the same merchant reference. We check the reference and payment type, then save the unpaid transaction's `data.amount`, 254 cents, as the quote for this payment. If it differs from the amount the buyer confirmed, we show the new total and ask them to confirm it before opening the payment sheet.
 
-Top-level `success: true` and `status: true` in the V3 query response only mean the lookup succeeded; actual payment state lives in `data.status`, where `0` is unpaid and `1` is paid. Our backend computes the surcharge in decimal arithmetic with Java's [`RoundingMode.HALF_UP`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/RoundingMode.html#HALF_UP). At 3.75 cents, half-up and ceiling both yield 4 cents; testing a NZD 2.30 order, where 1.5% is 3.45 cents, will show which rule IEPay actually applies.
+**After payment, confirm the charge.** When the `GET` callback arrives, we verify its signature and query IEPay again. Top-level `success: true` and `status: true` mean the lookup succeeded. The transaction state is in `data.status`. We check the merchant reference (`out_trade_no`), payment type (`pay_type`), and gateway transaction ID (`trade_no`). Once the transaction is paid (`1`) or settled (`3`) and `data.amount` matches the saved quote to the cent, we record the 254-cent payment and reply with plain-text `SUCCESS`. A duplicate callback won't credit the order twice.
+
+One of our regression tests uses a simulated NZD 19.50 order. The checkout estimate is NZD 19.80 and the gateway quotes NZD 19.79. The buyer has to confirm 19.79 to continue. If the query after payment comes back with 19.80, reconciliation fails even though the amount matches our original estimate.
 
 ::: details V3 query request and response
 
@@ -148,11 +150,13 @@ curl --get 'https://mypaynz.com/api/v3/query' \
 
 :::
 
-## V3 refunds switch to multipart/form-data, and skip the surcharge
+## We requested a 203-cent refund. IEPay reported 202.99999999999997
 
-After fixing amount matching, we placed another NZD 2.50 order charged at NZD 2.54 to test refunds.
+For our first refund test, we placed another NZD 2.50 order and paid NZD 2.54. The [V3 refund endpoint](https://docs.mypaynz.com/1-rest-api/4-transaction/#refund-transaction) uses SHA256 signing and takes a `multipart/form-data` body with `amount` in whole cents. We sent `250` and immediately got `error_code: 0` and `data.status: 2` (refunded before settlement). About half a minute later, the query showed `data.refunded_amount` of `250`. The buyer got NZD 2.50 back. The four-cent surcharge stayed on the order because we'd asked for exactly 250 cents.
 
-The [V3 refund endpoint](https://docs.mypaynz.com/1-rest-api/4-transaction/#refund-transaction) `POST https://mypaynz.com/api/v3/refund` keeps SHA256 signing but switches the body to `multipart/form-data`. Sending `amount=250` immediately returned `error_code: 0` and `data.status: 2`. Half a minute later, V3 query reported `refunded_amount: 250`, and our backend marked the order refunded and restored stock. Refunds completed after settlement return `data.status: 4`.
+On a later refund we requested 203 cents. When we reconciled it, IEPay reported `202.99999999999997`. Truncating that value to an integer would leave us looking for a missing cent. When reading `data.refunded_amount` from a query, we accept a value within one floating-point spacing (Java's `Math.ulp`) of the nearest whole cent. That lets us read both `202.99999999999997` and `203.00000000000003` as 203 cents. Values such as `202.99` and `203.000001` still fail validation.
+
+`data.refunded_amount` is the **total refunded on the transaction so far**. After submitting a refund, we query the original transaction again. We mark the refund complete when that total equals the amount previously confirmed plus the current request, and stays within the amount paid. If we've already refunded 200 cents and request another 203, we look for 403 cents. The same check applies before settlement (status `2`) and after settlement (status `4`).
 
 ::: details V3 refund request and responses
 
@@ -193,6 +197,6 @@ Query excerpt after refund before settlement:
 
 :::
 
-Because settlement takes tens of seconds, the Mini Program order detail screen stayed stuck on "Refund in progress" until we backed out to the list and reopened it. Polling our own backend every 5 seconds while waiting fixed that.
+During our first test, the order detail screen kept saying “Refund in progress” until we backed out and opened it again. It now polls our backend every five seconds while a refund is pending, so the buyer can stay on the page.
 
-On that order, the buyer paid NZD 2.54, we refunded the 250-cent principal, and NZD 2.50 went back—leaving the 4-cent surcharge behind. We have not tested whether sending `254` refunds the surcharge as well. Showing the exact refund amount and stating that the payment surcharge is non-refundable beats slapping "Full refund" on a button and surprising buyers with 4 missing cents.
+In production, a partial refund requests the portion of the order price we're returning. When we refund the last of the order price, we subtract all previous refunds from the confirmed amount paid and request the balance. That includes any surcharge still to be returned. For a buyer who paid 254 cents and has had no previous refunds, a full refund now requests 254 cents. Once we've reconciled the refund, the order page shows the confirmed amount.
