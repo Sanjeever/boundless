@@ -1,6 +1,6 @@
 ---
 title: How IEPay Runs on Bugs and Still Collects WeChat Mini Program Payments
-date: 2026-12-02
+date: 2026-12-05
 tags:
   - WeChat Mini Programs
   - Payments
