@@ -46,22 +46,22 @@ aside: true
     </blockquote>
     <div class="poem-translation" aria-label="中文参考译文">
       <p class="poem-stanza">
-        我为美而死——才刚在<br />
-        墓穴里安顿停当<br />
-        一个为真而死的人，被放进<br />
-        隔壁的房间——
+        我为美而死——但不曾<br />
+        适应这座坟地<br />
+        一个为真理献身的人<br />
+        躺在我的隔壁——
       </p>
       <p class="poem-stanza">
-        他轻声问我“因何落败”？<br />
-        “为了美”，我答——<br />
-        “而我——为真——它俩本一体——<br />
-        我们是手足”，他说——
+        他轻声问我“你为何身殉？”<br />
+        “为了美”，我如此回应——<br />
+        他说：“而我为真理，真与美本是一体——<br />
+        我们是兄弟”——
       </p>
       <p class="poem-stanza">
-        于是像亲故，某夜相逢——<br />
-        我们隔着墙交谈——<br />
-        直到青苔漫上嘴唇——<br />
-        遮没——我们的名字——
+        因此，我们像亲人般在夜晚相遇——<br />
+        我们隔墙交谈——<br />
+        直到青苔蔓延到我们的唇际——<br />
+        掩盖我们的姓名——
       </p>
     </div>
   </div>
@@ -69,7 +69,12 @@ aside: true
     Emily Dickinson，约作于 1862 年下半年。原文据手稿本
     <cite>Fascicle 21</cite>（R. W. Franklin 编
     <cite>The Poems of Emily Dickinson</cite> 第 448 首 / Thomas H. Johnson
-    编第 449 首），右栏为本文附译。
+    编第 449 首）。右栏为陈绍鹏译本，转引自知乎专栏<a
+      href="https://zhuanlan.zhihu.com/p/299426470"
+      target="_blank"
+      rel="noopener noreferrer"
+      >《I Died for Beauty 我为美而死》</a
+    >。
   </figcaption>
 </figure>
 
@@ -217,9 +222,22 @@ aside: true
   }
 
   .poem-folio .poem-grid {
-    grid-template-columns: minmax(0, 1.07fr) minmax(0, 0.93fr);
-    gap: 1.35rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+    column-gap: 1.35rem;
+    row-gap: 1.35rem;
     align-items: start;
+  }
+
+  .poem-folio .poem-original,
+  .poem-folio .poem-translation {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .poem-folio .poem-stanza + .poem-stanza {
+    margin-block-start: 0;
   }
 
   .poem-folio .poem-translation {
