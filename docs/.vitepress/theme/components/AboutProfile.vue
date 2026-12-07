@@ -79,20 +79,19 @@ const copy = computed(() =>
           ' defines 无垠 as “vast and without boundaries,” matching the ',
         dictEn: 'American Heritage Dictionary',
         siteSuffix:
-          '’s entry for boundless (“Being without boundaries or limits”). I liked the sound of the word, and the reminder that there is always unfamiliar code and plenty left to figure out.',
+          '’s entry for boundless (“Being without boundaries or limits”). I liked the sound of the word, and the reminder that there is plenty left to figure out.',
+        truth:
+          'I look for truth, beauty and freedom. I won’t settle for cheap explanations; I want things to hold up against fact, logic and time.',
+        beauty:
+          'Beauty, for me, is no decoration on life. It is a standard for judging whether a life is worth living. I want thought, art, life and making to have an inner order. I won’t reduce a life to utilitarian arithmetic or take society’s usual measures of success as the final answer. I’d rather live by my own scale of values.',
         candor:
           'I’m drawn to the candor of Wang Xiaobo’s essays and the lightness and white space of Italo Calvino’s fiction. Grand slogans leave me cold; I care much more about concrete things right in front of me.',
-        writing:
-          'Most posts here are notes from writing code and building tools, alongside the occasional essay. If something saves you a bit of time, wonderful; if not, treat it as a few loose pages on someone else’s desk.',
+        tech: 'I also write code and build small tools. It is one of the ways I make things.',
         albumsPrefix:
-          'Outside of code, I spend a lot of time with music, listening for arrangement and mood rather than lyrics. The ',
+          'I listen to a lot of music, for arrangement and mood more than lyrics. The ',
         albumsText: 'records wall',
         albumsUrl: '/en/albums',
-        albumsMid:
-          ' collects full albums I’ve listened through—most of the pre-2020 releases come from middle and high school, a thread I followed in ',
-        tasteText: 'Teenage Playlists and Adult Appetites',
-        tasteUrl: '/en/posts/2026/10/30-teenage-taste',
-        albumsSuffix: '.',
+        albumsSuffix: ' collects the full albums I’ve listened through.',
         contact: 'Contact',
         email: 'Email',
         support: 'Support my writing',
@@ -116,18 +115,18 @@ const copy = computed(() =>
         siteMid2: '释为“遼遠而無邊際”，',
         dictEn: '《美国传统英语词典》',
         siteSuffix:
-          '对 boundless 的解释则是“Being without boundaries or limits”。单纯觉得这个词好看，也提醒自己，没见过的代码和没想通的事还很多。',
+          '对 boundless 的解释则是“Being without boundaries or limits”。单纯觉得这个词好看，也提醒自己，没想通的事还很多。',
+        truth:
+          '我追求真、美与自由。不愿接受廉价的解释，希望事物经得起事实、逻辑和时间的检验。',
+        beauty:
+          '美对我不是生活的装饰，而是判断生活值不值得过的一种标准。我希望思想、艺术、生活和创造都有内在秩序，不愿把人生压缩成功利的计算，也不把社会通行的成功标准当作最终答案，想按自己的尺度生活。',
         candor:
           '我喜欢王小波杂文里的坦荡，也偏爱卡尔维诺小说的轻盈与留白。比起宏大的口号，我更关心眼前具体的人和事。',
-        writing:
-          '这里记的大多是写代码、做工具时遇到的真问题，偶尔也写点随笔。要是哪篇恰好帮到了你，自然最好；要是没有，就当翻到了别人桌上的几页便签。',
+        tech: '我也写代码，做些小工具，这是我做东西的一种方式。',
         albumsPrefix:
-          '写代码之余常听音乐。我不太留意歌词，更在意编曲和旋律里的情绪。站里有一面听过整张的',
+          '我常听音乐，不太留意歌词，更在意编曲和旋律里的情绪。站里有一面听过整张的',
         albumsText: '唱片墙',
         albumsUrl: '/albums',
-        albumsMid: '，2020 年以前的专辑多半来自初高中时期，后来也顺着写过一篇',
-        tasteText: '《青春期的歌单与成年后的胃口》',
-        tasteUrl: '/posts/2026/10/30-teenage-taste',
         albumsSuffix: '。',
         contact: '联系方式',
         email: '邮箱',
@@ -181,15 +180,17 @@ const copy = computed(() =>
         {{ copy.siteSuffix }}
       </p>
 
+      <p>{{ copy.truth }}</p>
+
+      <p>{{ copy.beauty }}</p>
+
       <p>{{ copy.candor }}</p>
 
-      <p>{{ copy.writing }}</p>
+      <p>{{ copy.tech }}</p>
 
       <p>
         {{ copy.albumsPrefix }}
         <a :href="copy.albumsUrl">{{ copy.albumsText }}</a>
-        {{ copy.albumsMid }}
-        <a :href="copy.tasteUrl">{{ copy.tasteText }}</a>
         {{ copy.albumsSuffix }}
       </p>
     </article>
