@@ -6,7 +6,7 @@ tags:
   - Philosophy
   - Film
   - Essay
-description: Reading 1 Corinthians 13 as a first-century letter to a fractious port city, tracing fifteen Greek verbs, four centuries of translation between charity and love, and the Koine Greek chorus at the close of Three Colors: Blue.
+description: 'Reading 1 Corinthians 13 as a first-century letter to a fractious port city, tracing fifteen Greek verbs, four centuries of translation between charity and love, and the Koine Greek chorus at the close of Three Colors: Blue.'
 outline: deep
 aside: true
 ---
