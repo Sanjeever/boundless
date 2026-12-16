@@ -403,20 +403,6 @@ main > div > div > pre > code {
   white-space: normal;
 }
 
-.VPFooter {
-  border-top: 0 !important;
-  background: var(--vp-c-bg) !important;
-}
-
-.VPFooter a {
-  color: var(--vp-c-text-2);
-  text-decoration: none;
-}
-
-.VPFooter a:hover {
-  color: var(--vp-c-brand-1);
-}
-
 @media (max-width: 767px) {
   .VPNavBarTitle .logo {
     width: 28px;

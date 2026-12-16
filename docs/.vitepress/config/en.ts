@@ -16,10 +16,6 @@ export default defineConfig({
       { text: 'Albums', link: '/en/albums', activeMatch: '/en/albums' },
       { text: 'About', link: '/en/about', activeMatch: '/en/about' },
     ],
-    footer: {
-      message:
-        'Copyright © 2025-present <a href="https://sanjeev.top/en/about">Sanjeev</a>. · <a href="/en/about#support">Support</a> · <a href="https://geekring.net/">Geekring</a>',
-    },
     outlineTitle: 'Contents',
 
     // sidebar: sideBarConfig,

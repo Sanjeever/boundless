@@ -17,7 +17,7 @@ import ArticleTop from './components/ArticleTop.vue'
 import HomeIndex from './components/HomeIndex.vue'
 import ProjectIndex from './components/ProjectIndex.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
-import FooterStats from './components/FooterStats.vue'
+import SiteFooter from './components/SiteFooter.vue'
 import SelectionTools from './components/SelectionTools.vue'
 import LinkPreview from './components/LinkPreview.vue'
 import { startDeployUpdateNotifier } from './utils/deployVersion'
@@ -46,7 +46,8 @@ export default {
       ],
       'aside-top': () => h(GoBack),
       'aside-outline-after': articleTop,
-      'layout-bottom': () => h(FooterStats),
+      'layout-bottom': () =>
+        frontmatter.value.footer !== false && h(SiteFooter),
     })
   },
 

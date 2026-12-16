@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 
-const { lang, theme, frontmatter, page } = useData()
+const { lang, page } = useData()
 const copy = computed(() =>
   lang.value.startsWith('en')
     ? {
@@ -27,7 +27,6 @@ const copy = computed(() =>
 const shareSlug = 'x4YQK6b3cyHS096q'
 const shareUrl = `https://cloud.umami.is/share/${shareSlug}`
 const apiBase = 'https://cloud.umami.is/analytics/us/api'
-const mounted = ref(false)
 const open = ref(false)
 const root = ref<HTMLElement>()
 const trigger = ref<HTMLButtonElement>()
@@ -131,7 +130,6 @@ watch(
 )
 
 onMounted(() => {
-  mounted.value = true
   document.addEventListener('pointerdown', dismiss)
   document.addEventListener('focusin', dismiss)
   document.addEventListener('keydown', onKeydown)
@@ -150,87 +148,73 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <Teleport
-    v-if="mounted && theme.footer?.message && frontmatter.footer !== false"
-    :key="page.relativePath"
-    to=".VPFooter .message">
-    <span ref="root" class="footer-stats">
-      <span class="separator" aria-hidden="true">·</span>
-      <button
-        ref="trigger"
-        type="button"
-        aria-controls="footer-stats-panel"
-        :aria-expanded="open"
-        @click="open = !open">
-        {{ copy.trigger }}
-      </button>
-      <span
-        v-if="open"
-        id="footer-stats-panel"
-        class="panel"
-        role="region"
-        :aria-label="copy.trigger"
-        :style="{ right: `${panelRight}px` }">
-        <span class="period">{{ copy.period }}</span>
-        <span class="readings" aria-live="polite" :aria-busy="loading">
-          <span v-if="failed" class="status">{{ copy.error }}</span>
-          <template v-else-if="stats">
-            <span class="metric">
-              <span>{{ copy.visitors }}</span>
-              <span class="value">
-                {{ stats.visitors.toLocaleString(lang) }}
-              </span>
+  <span ref="root" class="footer-stats">
+    <button
+      ref="trigger"
+      type="button"
+      aria-controls="footer-stats-panel"
+      :aria-expanded="open"
+      @click="open = !open">
+      {{ copy.trigger }}
+    </button>
+    <span
+      v-if="open"
+      id="footer-stats-panel"
+      class="panel"
+      role="region"
+      :aria-label="copy.trigger"
+      :style="{ right: `${panelRight}px` }">
+      <span class="period">{{ copy.period }}</span>
+      <span class="readings" aria-live="polite" :aria-busy="loading">
+        <span v-if="failed" class="status">{{ copy.error }}</span>
+        <template v-else-if="stats">
+          <span class="metric">
+            <span>{{ copy.visitors }}</span>
+            <span class="value">
+              {{ stats.visitors.toLocaleString(lang) }}
             </span>
-            <span class="metric">
-              <span>{{ copy.views }}</span>
-              <span class="value">
-                {{ stats.pageviews.toLocaleString(lang) }}
-              </span>
+          </span>
+          <span class="metric">
+            <span>{{ copy.views }}</span>
+            <span class="value">
+              {{ stats.pageviews.toLocaleString(lang) }}
             </span>
-          </template>
-          <span v-else class="status">{{ copy.loading }}</span>
-        </span>
-        <a :href="shareUrl" target="_blank" rel="noopener noreferrer">
-          {{ copy.details }}
-        </a>
+          </span>
+        </template>
+        <span v-else class="status">{{ copy.loading }}</span>
       </span>
+      <a :href="shareUrl" target="_blank" rel="noopener noreferrer">
+        {{ copy.details }}
+      </a>
     </span>
-  </Teleport>
+  </span>
 </template>
 
 <style scoped>
 .footer-stats {
   position: relative;
   display: inline-flex;
-  align-items: baseline;
   white-space: nowrap;
 }
 
-.separator {
-  margin-inline: 8px;
-}
-
 button {
-  position: relative;
+  min-height: 40px;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
-button::before {
-  position: absolute;
-  inset: -10px -4px;
-  content: '';
-}
-
 button:hover,
+button:focus-visible,
+.panel a:hover,
+.panel a:focus-visible,
 button[aria-expanded='true'] {
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-brand-2);
 }
 
 .panel {
   position: absolute;
-  bottom: calc(100% + 12px);
+  bottom: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
