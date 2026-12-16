@@ -21,7 +21,7 @@ const year = new Date().getFullYear()
         target="_blank"
         rel="noopener noreferrer">
         <HeartFilledIcon size="15px" aria-hidden="true" />
-        <span lang="zh-Hans">涟漪</span>
+        <span>{{ isEnglish ? 'Ripple' : '涟漪' }}</span>
       </a>
     </div>
     <nav :aria-label="isEnglish ? 'Footer' : '页脚'">
