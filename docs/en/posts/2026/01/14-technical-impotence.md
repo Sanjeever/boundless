@@ -38,10 +38,8 @@ When the thing you are building does not ask for elaborate orchestration, studyi
 
 ## Back to Small, Concrete Things
 
-Feeling bored by yet another Todo List tutorial is a healthy reaction. Without a real annoyance to fix or a real person waiting on the other end, the code is just inert text on a disk.
+Feeling bored by yet another Todo List tutorial is a healthy reaction. Without a real annoyance to fix or anyone waiting on the other end, the code is just inert text on a disk.
 
-Instead of forcing down a sprawling enterprise stack you have no use for, it helps to follow friction in your own day: a script that sorts a cluttered Downloads folder, a browser extension that swathes away an irritating banner, or a tiny ledger page for a friend.
+Instead of forcing down a sprawling stack you have no use for, follow actual friction in your own day: automate a chore you keep repeating, or fix a small tool you already use. Watching a repair actually save you trouble restores more energy than checking ten new acronyms off a list.
 
-Small repairs answer back right away. The files land in the right folders, the ad is gone, your friend logs an expense. That quiet click of making a specific thing work better restores more energy than memorizing ten new acronyms ever could.
-
-And if even small projects feel unappealing, it is fine to close the laptop and rest. Free time does not need a study plan to justify its existence.
+And if even small projects feel unappealing, close the laptop and rest. Free time does not need a study plan to justify its existence.
