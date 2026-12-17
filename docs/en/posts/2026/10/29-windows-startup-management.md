@@ -147,18 +147,7 @@ Two habits keep Autoruns safe:
 
 ## A clean audit sequence
 
-When taming a noisy application, walking through five steps in order keeps you out of trouble:
-
-```mermaid
-flowchart TD
-    A["Decide the goal<br/>(Stop login window vs. Stop all background processes)"] --> B["Turn off in-app startup toggle<br/>and Task Manager Startup apps"]
-    B --> C{"Are background processes<br/>still running?"}
-    C -- No --> D["Done"]
-    C -- Yes --> E["Run Autoruns as Admin<br/>and filter by app name"]
-    E --> F["Check path, publisher signature, flags, and role"]
-    F --> G["Uncheck the entry (reversible)"]
-    G --> H["Verify by trigger type<br/>(Sign out / Reboot / Check task)"]
-```
+When taming a noisy application, start with its in-app startup toggle and Task Manager's Startup apps tab. If background processes still linger after a reboot, run Autoruns as Administrator, filter by app name, verify the executable path, publisher signature, and flags, then uncheck the entry rather than deleting it.
 
 Match your verification step to the mechanism you changed:
 - **Logon items (`Logon`)**: **Sign out and sign back in**—no full reboot needed;
