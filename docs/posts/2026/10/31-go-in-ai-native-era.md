@@ -1,21 +1,21 @@
 ---
-title: 为什么 Go 几乎是 AI Native 时代最好的语言
+title: 和 Coding Agent 写代码，为什么我总选 Go
 date: 2026-10-31
 tags:
   - Go
   - AI
   - Vibe Coding
   - 随笔
-description: 翻看最近几个月用 Go 与 Coding Agent 写出的六个项目，聊聊乏味的语法、固执的工具链与单文件二进制为何恰好契合 AI 时代的开发节拍。
+description: 翻看最近几个月用 Go 与 Coding Agent 写出的六个项目，聊聊乏味的语法、统一的工具链与单文件二进制为何恰好契合 AI 协作的开发节拍。
 outline: deep
 aside: true
 ---
 
-# 为什么 Go 几乎是 AI Native 时代最好的语言
+# 和 Coding Agent 写代码，为什么我总选 Go
 
 <!-- DESC SEP -->
 
-翻看最近几个月用 Go 与 Coding Agent 写出的六个项目，聊聊乏味的语法、固执的工具链与单文件二进制为何恰好契合 AI 时代的开发节拍。
+翻看最近几个月用 Go 与 Coding Agent 写出的六个项目，聊聊乏味的语法、统一的工具链与单文件二进制为何恰好契合 AI 协作的开发节拍。
 
 <!-- DESC SEP -->
 
@@ -102,9 +102,7 @@ Go 当年在 Google 立项时，就把[极速编译](https://go.dev/doc/faq#What
 
 答案在两件武器里，标准库自 Go 1.16 引入的 [`embed`](https://pkg.go.dev/embed)，以及打通系统原生 WebView 的 [Wails](https://wails.io/)。
 
-它们促成了一种很舒服的分工。界面排版、表格过滤、弹窗交互与动画，依然交给最擅长干这行活的 React、Vue 和 TypeScript；越过视图层往下走，文件读写、数据库、并发流、加密通信与操作系统底层调用，全数由 Go 接管。
-
-说到贴近系统，有个更熟悉的例子是 [Docker](https://docs.docker.com/get-started/docker-overview/#the-underlying-technology)。它的核心容器引擎用 Go 编写，日常一句 `docker run` 背后，是镜像管理、容器生命周期、网络与存储这些系统工程。从本地开发到 CI，再到生产部署，这套工具早已被广泛使用。Go 那套看起来朴素的语法，撑得起这样的工程复杂度。
+它们促成了一种很舒服的分工。界面排版、表格过滤、弹窗交互与动画，依然交给最擅长干这行活的 React、Vue 和 TypeScript；越过视图层往下走，文件读写、数据库、并发流、加密通信与操作系统底层调用，全数由 Go 接管。[Docker](https://docs.docker.com/get-started/docker-overview/#the-underlying-technology) 早已证明，Go 这套朴素语法撑得起镜像、网络与存储这类系统级工程。
 
 年初写 Port Sentinel 1.0 时，我选了 Flutter。等到十月做 2.0，之所以彻底推倒换用 Go 加 Wails，是因为端口管理工具越往深处写，离操作系统越近。
 
@@ -160,10 +158,6 @@ CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -tags embedded_ui -trimpath -ld
 
 ## 趁手的底座
 
-在标题里写下“几乎是最好的语言”时，那个“几乎”留给的是浏览器里的 React 组件、Python 里的机器学习算子，以及各自领域里攒了几十年的专业库。
+浏览器的交互组件依然属于 TypeScript 与 React，机器学习算子留在 Python，文档排版和视频渲染也各有成熟运行时。
 
-但如果你要找的是一层能把想法迅速落地、让 Coding Agent 少犯糊涂、几秒钟跑完验证，最后还能干干净净塞进一个文件里发出去的工程底座，我很难再找出比 Go 更趁手的选择。
-
-它不聪明，也不浪漫。
-
-只是在人脑闪过一个念头、想趁热把它变成一件真家伙的傍晚，Go 从不拿繁琐的语法、拧巴的工具链和漫长的构建进度条扫你的兴。
+但如果我要找一层能把想法迅速落地、让 Coding Agent 少在语法和配置里打转、几秒钟跑完验证，最后还能打包成一个文件发出去的工程底座，眼下最趁手的依然是 Go。

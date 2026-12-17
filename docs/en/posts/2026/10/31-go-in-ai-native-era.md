@@ -1,21 +1,21 @@
 ---
-title: Why Go Is Almost the Best Language for the AI-Native Era
+title: Why I Keep Reaching for Go with Coding Agents
 date: 2026-10-31
 tags:
   - Go
   - AI
   - Vibe Coding
   - Essay
-description: Looking across six projects built with Go and coding agents over recent months, on why boring syntax, an opinionated toolchain, and single-file binaries fit the rhythm of AI-assisted development.
+description: Looking across six projects built with Go and coding agents over recent months, on why plain syntax, a unified toolchain, and single-file binaries fit the rhythm of AI-assisted development.
 outline: deep
 aside: true
 ---
 
-# Why Go Is Almost the Best Language for the AI-Native Era
+# Why I Keep Reaching for Go with Coding Agents
 
 <!-- DESC SEP -->
 
-Looking across six projects built with Go and coding agents over recent months, on why boring syntax, an opinionated toolchain, and single-file binaries fit the rhythm of AI-assisted development.
+Looking across six projects built with Go and coding agents over recent months, on why plain syntax, a unified toolchain, and single-file binaries fit the rhythm of AI-assisted development.
 
 <!-- DESC SEP -->
 
@@ -102,9 +102,7 @@ It is fair to ask: Go is great for gateways and CLIs, but what happens when you 
 
 Two pieces of kit bridge that gap: the standard library's [`embed`](https://pkg.go.dev/embed) package introduced in Go 1.16, and [Wails](https://wails.io/), which connects Go directly to the operating system's native WebView.
 
-Together they create a remarkably natural division of labor. Layout, table filtering, dialogs, and animations stay in React, Vue, and TypeScript—the tools best suited for UI work. Step one layer below the view, and file I/O, databases, concurrent streams, cryptography, and operating system calls belong entirely to Go.
-
-[Docker](https://docs.docker.com/get-started/docker-overview/#the-underlying-technology) is a familiar example of how far that reach into the system can go. Its core container engine is written in Go. Behind an everyday `docker run` sit image management, container lifecycles, networking, and storage—systems work packaged into a tool used widely across local development, CI, and production. Go's plain syntax has already proved capable of supporting that engineering complexity.
+Together they create a natural division of labor. Layout, table filtering, dialogs, and animations stay in React, Vue, and TypeScript—the tools best suited for UI work. Step one layer below the view, and file I/O, databases, concurrent streams, cryptography, and operating system calls belong to Go. [Docker](https://docs.docker.com/get-started/docker-overview/#the-underlying-technology) long ago showed that Go's plain syntax holds up under systems work like image storage, networking, and container lifecycles.
 
 When I built Port Sentinel 1.0 in January, I used Flutter. When I rewrote 2.0 in October with Go and Wails, the reason was simple: the deeper you take a port and process manager, the closer you get to the operating system.
 
@@ -160,10 +158,6 @@ Seeing those boundaries clearly only makes Go's own role easier to appreciate.
 
 ## A steady baseplate
 
-When I put the word "almost" in the title, I left room for React components in the browser, machine-learning kernels in Python, and decades-old domain libraries in their respective ecosystems.
+Browser interfaces still belong to TypeScript and React, machine-learning kernels stay in Python, and document layout or video rendering have mature runtimes of their own.
 
-Still, if what you want is a foundation that turns an idea into working software quickly, keeps coding agents from wandering into syntactic weeds, verifies changes in a heartbeat, and packs the whole result into a single file you can hand to anyone, it is hard to find a better fit than Go.
-
-It is neither clever nor romantic.
-
-On an evening when an idea crosses your mind and you want to turn it into something real before the spark cools, Go simply stays out of the way—no fussy syntax, no tangled toolchain, and no slow build bar draining your momentum.
+When I want a base layer that turns an idea into working software quickly, keeps coding agents from wandering into syntactic or tooling weeds, verifies changes in seconds, and ships as a single executable, Go is the one I keep reaching for.
