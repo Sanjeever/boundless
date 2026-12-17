@@ -69,17 +69,3 @@ Documentation Consistency
 ```
 
 The next session does not need a transcript of every conversation we had today—just a clean entry point, the constraints that still hold, and the reasons we chose them.
-
-::: details Prompt: Handing a Documentation Audit to a Coding Agent
-
-```md
-Please review and clean up this project's documentation (README, docs, AGENTS.md, comments, and examples):
-
-1. Verify factual claims against the current code, configuration, and tests, fixing stale, duplicated, or contradictory descriptions.
-2. Distinguish intentional design evolution from implementation bugs; if code and requirements conflict, surface the discrepancy rather than rewriting the docs to excuse a bug.
-3. Preserve the rationale and assumptions behind important architectural decisions while removing redundant prose that merely narrates internal function calls.
-4. Eliminate duplicate copies of volatile facts by linking to a single source of truth.
-5. Add a concise documentation-hygiene rule to AGENTS.md so future behavior or interface changes update affected docs in the same pass.
-```
-
-:::
