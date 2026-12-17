@@ -48,19 +48,10 @@ The mental model is familiar—it works like Find and Replace in an editor, nudg
 
 Its strictness cuts both ways: miss one trailing space, or target a snippet that appears twice without setting `replace_all`, and the call fails immediately. Creating a new file or replacing an entire file belongs to `Write`.
 
-## Where the Two Paths Diverge
+## The Underlying Trade-off
 
-Placed side by side, the two models differ in four practical ways:
+Set side by side, the two designs put their friction in different places.
 
-1. **Readability at call time**: `apply_patch` reads like a code review diff; `Edit` reads like an editor command (“replace this block with that block”).
-2. **Multi-file changes**: A single patch can thread small edits across several files at once, whereas `Edit` works file by file, site by site.
-3. **Failure modes**: Patches fail when context is too thin or has drifted; `Edit` fails when `old_string` is not unique or whitespace is slightly off.
-4. **Full rewrites**: `Write` makes overwriting a whole file effortless, which also makes it the easiest way to accidentally clobber existing work.
+`apply_patch` reads like a review diff and lets small cross-file edits or renames travel in a single tool call, at the cost of sensitivity to context lines and encoding quirks. `Edit` works site by site and forces an exact match against the current file before changing anything, while isolating full-file overwrites in `Write`—convenient for new files, and the easiest way to clobber someone else’s changes on a large edit.
 
-## Discipline Beyond the Tool
-
-In the end, tool shape is only the first guardrail.
-
-A patch can still rewrite half a file in one go, and an exact string match can still replace the wrong function if the model misunderstood the task.
-
-What keeps a working tree clean is the habit behind the tool: read the surrounding code first, touch only the lines that matter, leave formatting alone, and inspect `git diff` when the dust settles.
+Neither tool format stops a model from editing the wrong function, but each decides how early a shaky assumption gets bounced back for another read.
