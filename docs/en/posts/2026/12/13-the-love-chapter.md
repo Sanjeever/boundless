@@ -77,11 +77,11 @@ Only after holding up that dim bronze mirror does the famous final sentence earn
 
 If all three remain, why does love outrank the other two? The earlier lines have already built the stairs. Faith trusts what it cannot yet see; hope waits for what it does not yet hold. Both live in the gap between peering into a dark bronze mirror and seeing clearly face to face. Once the riddle clears, sight overtakes faith and arrival overtakes hope, leaving love as the sole practice that has nothing to outgrow. Even in the present, faith and hope can stay folded around one person's private certainty or future, whereas love by its very structure has to face outward toward someone else.
 
-We still live in a world captivated by being clever, being right, and winning the floor. Once we feel certain we have seen through the noise and hold the stronger argument, it is effortless to climb above the table and hand down verdicts. Admitting that nobody in the room holds the whole truth, and that every one of us is still guessing at a dim reflection, strips away that seat of judgment.
+Once you feel certain you have seen through the noise and hold the stronger argument, it is effortless to climb above the table and hand down verdicts. Admitting that nobody in the room holds the whole truth, and that every one of us is still guessing at a dim reflection, strips away that seat of judgment.
 
 ## When freedom means never getting hurt
 
-Today, plenty of people hold back from close attachment simply because they see its price too clearly. Hand your heart to another person and you hand over your vulnerability, open to betrayal, loss, and entanglements you cannot control. From there it is a short step to an alluring logic: strip away every tie, love no one and belong to no one, and you might finally claim a clean, untouchable freedom.
+Hand your heart to another person and you hand over your vulnerability, open to betrayal, loss, and entanglements you cannot control. Follow that arithmetic to the end and an alluring idea appears: strip away every tie, love no one and belong to no one, and you might finally claim a clean, untouchable freedom.
 
 In 1993, the Polish director Krzysztof Kieślowski pushed that logic to its edge in [_Three Colors: Blue_](https://en.wikipedia.org/wiki/Three_Colours:_Blue), and answered it with Paul's two-thousand-year-old letter.
 
@@ -97,9 +97,7 @@ In the film's final minutes, _Song for the Unification of Europe_ rises to full 
 
 When freedom means sealing yourself inside a glass box so nothing can hurt you again, the result looks spotless from the outside and ends up as Paul's hollow "nothing." Signing a house over to a dead husband's pregnant mistress and sitting down to finish his score carries zero romantic glow, yet sits far closer than any wedding toast to what these thirteen verses were built for.
 
-Paul wrote his letter to Corinth with no illusions about human nature. He knew its readers were vain, territorial, and eager to settle scores, and he admitted that he, like everyone else, was staring into a dark bronze mirror trying to read a riddle.
-
-Perhaps that is why he never defined love as a feeling. Feelings rise and fall like weather over the sea; no one at an altar can promise what their pulse will do on an ordinary morning ten years later. What a person can decide, across the unglamorous days that follow, is whether to open a ledger of old injuries, whether to puff up at someone else's expense, and whether to hold steady like a roof when the rain starts coming through.
+The letter sent to Corinth two thousand years ago had no illusions about human nature, and never defined love as a feeling. Feelings rise and fall like weather over the sea; no one at an altar can promise what their pulse will do on an ordinary morning ten years later. What a person can decide, across the unglamorous days that follow, is whether to open a ledger of old injuries, whether to puff up at someone else's expense, and whether to hold steady like a roof when the rain starts coming through.
 
 ## Appendix: Full text
 
