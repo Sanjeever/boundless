@@ -119,15 +119,7 @@ Supply drops follow the same invisible ledger. In both _Resident Evil 4_ and _Bi
 
 For _Left 4 Dead_, Valve's [Michael Booth](https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf) gave this backstage conductor an explicit title: the **AI Director**.
 
-Instead of placing zombies at fixed coordinates, the Director monitors the four survivors' health, skill, and recent trauma, cycling the match through four distinct states:
-
-```mermaid
-flowchart LR
-    A["Build Up<br/>Rising tension"] --> B["Sustain<br/>Peak combat"]
-    B --> C["Fade<br/>Threat recedes"]
-    C --> D["Relax<br/>Brief breather"]
-    D --> A
-```
+Instead of placing zombies at fixed coordinates, the Director monitors the four survivors' health, skill, and recent trauma, cycling the match through four states: `Build Up`, `Sustain`, `Fade`, and `Relax`.
 
 When a squad limps out of a brutal horde with black-and-white vision, the Director shifts into `Fade` and `Relax`, turning down the spawning valves to grant thirty seconds of quiet bandage-wrapping. Once heart rates settle and the team rounds the next corner, the distant wail of a special infected signals the return of `Build Up`.
 
@@ -142,14 +134,6 @@ Right at the start of _Halo: Combat Evolved_ (2001), as Master Chief steps out o
 _Uncharted 4_ brought that same consideration into its settings menu. After accessibility advocate Josh Straub told Naughty Dog he had been physically unable to finish _Uncharted 2_ because of a grueling button-mashing QTE near the ending, the studio added a suite of [accessibility toggles](https://gameaccessibilityguidelines.com/avoid-or-provide-alternatives-to-requiring-buttons-to-be-held-down/) that soon became an industry standard: players could swap rapid button taps for a single continuous hold, and turn hold-to-aim into a simple press-to-toggle.
 
 Hammering the Square button forty times to pry open a stone door adds thumb strain, not tactical depth. Stripping away the physical friction leaves the adventure intact.
-
-Look around everyday games with that lens, and these quiet courtesies fall into three clear layers:
-
-| Layer                | Common techniques                                                                                    | Friction removed                                                                                           |
-| -------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Input forgiveness    | Coyote Time, Jump Buffering, Corner Correction, Bullet Magnetism, ledge snapping                     | Accepts early, late, or slightly off-center inputs, translating clumsy hardware presses into player intent |
-| Rule regulation      | Deliberately missed opening shots, non-linear low health, Attack Tokens, dynamic difficulty and loot | Blocks blind-spot cheap shots and unwinnable dogpiles, keeping combat inside human reaction windows        |
-| Comfort & ergonomics | Hold-instead-of-tap QTEs, diegetic axis calibration, auto-loot, camera follow, generous hitboxes     | Cuts out repetitive clicking and pixel-hunting, easing hand fatigue and motion sickness                    |
 
 ## The gap between intent and thumb
 
