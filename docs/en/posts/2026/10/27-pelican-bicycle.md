@@ -20,9 +20,9 @@ How asking language models to blind-code an SVG of a pelican riding a bicycle we
 
 Every time a new language model drops, timelines fill up with pelicans on bicycles.
 
-The ritual is always the same: paste in a short prompt asking for raw [SVG vector code](https://developer.mozilla.org/en-US/docs/Web/SVG) of a pelican riding a bicycle—a test popularized by [Simon Willison's blog notes](https://simonwillison.net/tags/pelican-riding-a-bicycle/).
+The ritual is always the same: paste in a short prompt asking for raw [SVG vector code](https://developer.mozilla.org/en-US/docs/Web/SVG) of a pelican riding a bicycle—an informal vibe-check popularized by [Simon Willison's blog notes](https://simonwillison.net/tags/pelican-riding-a-bicycle/).
 
-If the bird looks recognizable, replies hail the arrival of general intelligence. If the wheels float above the beak in a tangle of polygons, everyone laughs at how dumb AI still is.
+Once it hits social media, though, the stakes inflate fast. If the bird looks recognizable, replies hail the arrival of general intelligence; if the wheels float above the beak in a tangle of polygons, everyone laughs at how dumb AI still is.
 
 Yet watching this bird serve as a public litmus test of intelligence always makes me think of a different exam: what if college admissions added a test where students had to drink a glass of water while doing a handstand?
 
@@ -56,14 +56,12 @@ When a newly released model draws crisp feathers and spokes today, it tells us v
 
 ## Party tricks and real work
 
-Swallowing water in a handstand forces the esophagus to push liquid uphill while the throat seals the airway and the wrists hold the body steady. It is an impressive stunt, and completely useless once you stand back up.
+Asking a language model to blind-write thousands of characters of Bézier curves is much like drinking water in a handstand: difficult to pull off, and useless once you leave the stage.
 
-Asking a language model to blind-write thousands of characters of Bézier curves is much the same.
+In real software engineering, image generation belongs to [diffusion models](https://en.wikipedia.org/wiki/Diffusion_model), and charts or interfaces rely on proper rendering engines and component libraries. No production system asks an LLM to hand-calculate raw vector paths from memory.
 
-In real software engineering, image generation belongs to [diffusion models](https://en.wikipedia.org/wiki/Diffusion_model), and charts or interfaces rely on proper rendering engines and component libraries. No sane production system asks an LLM to hand-calculate raw vector paths from memory.
+The pelican endures mostly because a funny picture travels fast on social media. Nobody scrolling a feed wants to squint at confidence intervals or contamination audits, whereas a cartoon bird on a bike lands in half a second.
 
-The pelican endures mostly because a funny picture travels fast on social media. Nobody scrolling a feed wants toSquint at confidence intervals or contamination audits, whereas a cartoon bird on a bike lands in half a second.
+The trouble is what gets left in the dark while everyone claps for the bird: instruction drift across a hundred thousand tokens, subtle state bugs during multi-file refactors, or how cleanly an agent recovers when a tool call fails.
 
-The trouble is what gets left in the dark while everyone claps for the bird: instruction drift across a hundred thousand tokens, subtle state bugs during multi-file refactors, or how gracefully an agent recovers when a tool call fails.
-
-The pelican on a bicycle was a great ruler once. Now that every model is trained to pose against its markings, it is time to stop grading the unicycle act and see how well the thing actually pulls weight on uneven ground.
+The pelican on a bicycle was a sharp ruler once. Once every model trains against its markings, all it measures is who practiced the stunt longest.
