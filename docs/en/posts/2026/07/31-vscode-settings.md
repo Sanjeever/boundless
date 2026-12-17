@@ -19,8 +19,6 @@ I open-sourced a lightweight VS Code setup tailored for reading diffs, tracing c
 
 <!-- DESC SEP -->
 
-## When the Editor Steps Back from Writing Most of the Code
-
 I used to tune my editor around writing code faster—autocompletion, snippets, and format-on-save. Lately my daily loop looks different: Codex writes the bulk of the implementation, while I open VS Code to read diffs, trace call chains, and make small finishing touches.
 
 Once the editor’s job shifts from drafting to reviewing, old conveniences start getting in the way. Type a quick test character while reading and auto-save writes it straight to disk; save a file and format-on-save rewrites twenty unrelated lines. Hide whitespace changes in the diff view, or crowd the sidebar with extra AI chat panels, and it becomes harder to see what actually changed.
