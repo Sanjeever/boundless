@@ -37,13 +37,7 @@ For development work, the dividing line is whether a program can open the link p
 
 Whenever the consumer is Git, a compiler, Docker, or an IDE, you need one of the first three filesystem links—never a desktop shortcut.
 
-## Three Mental Models
-
-```text
-Hard link:          multiple names → the same file data
-Symlink / Junction: one path       → redirects to another path
-Shortcut / Alias:   desktop shell  → reads shortcut file → opens target
-```
+## How the Three Mechanisms Differ
 
 ### Hard Links: One File, Multiple Names
 
