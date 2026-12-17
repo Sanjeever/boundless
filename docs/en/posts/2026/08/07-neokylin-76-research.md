@@ -22,7 +22,7 @@ Starting from a locked, offline NeoKylin 7.6 VM, here is how I recovered access 
 
 I was handed an ISO named `zbql7.6_v5u9.iso`. After installing it in VMware and booting to the desktop login screen, I ran into two immediate roadblocks: an ordinary user account existed, but I knew neither its password nor `root`’s, and the network icon in the corner read `NetworkManager needs to be running`.
 
-A locked machine with no network sat in front of me—heureusement, I still had the VMware console.
+A locked machine with no network sat in front of me—fortunately, I still had the VMware console.
 
 ## Recovering Passwords Through GRUB
 
@@ -85,12 +85,6 @@ nmcli -f NAME,UUID,DEVICE,AUTOCONNECT connection show
 ```bash
 nmcli connection modify ens33 connection.autoconnect yes
 ```
-
-| Symptom | Cause | Fix |
-| --- | --- | --- |
-| `passwd` fails with `Authentication token manipulation error` | `/` is mounted read-only under `init=/bin/bash` | Run `mount -n -o remount,rw /` before `passwd` |
-| No network after login | `NetworkManager` service is stopped | `systemctl enable --now NetworkManager` and `nmcli device connect ens33` |
-| Network drops after reboot | `AUTOCONNECT=no` on `ens33` | `nmcli connection modify ens33 connection.autoconnect yes` |
 
 ## Looking Under the Hood over SSH
 
@@ -188,6 +182,8 @@ Those exported functions cover:
 - `hardware.refresh_list`: uploading hardware profiles;
 - `reboot.reboot`: scheduling `/sbin/shutdown -r +3`;
 - `rhnsd.configure` / `up2date_config.*` / `systemid.disable`: updating client settings or disabling registration.
+
+It cannot run arbitrary shell commands directly, yet because the entire client runs as `root`, any connected management server still holds full control over the box through package installation and reboots.
 
 On this particular VM, `/etc/sysconfig/rhn/systemid` does not exist and `serverURL` is still set to the placeholder `https://enter.your.server.url.here/XMLRPC`. The sole YUM repo entry (`file:///mnt`) is disabled as well, leaving `nkucsd` spinning quietly in the background with nowhere to phone home.
 

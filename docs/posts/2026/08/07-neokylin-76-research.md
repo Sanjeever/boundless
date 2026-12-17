@@ -86,12 +86,6 @@ nmcli -f NAME,UUID,DEVICE,AUTOCONNECT connection show
 nmcli connection modify ens33 connection.autoconnect yes
 ```
 
-| 故障现象 | 原因 | 处理命令 |
-| --- | --- | --- |
-| `passwd` 报 `Authentication token manipulation error` | `init=/bin/bash` 下根分区默认只读 | `mount -n -o remount,rw /` 后再改密码 |
-| 开机后无网络 | `NetworkManager` 服务未启用 | `systemctl enable --now NetworkManager` 并连接 `ens33` |
-| 重启后网络不自动恢复 | 网卡配置 `AUTOCONNECT=no` | `nmcli connection modify ens33 connection.autoconnect yes` |
-
 ## 拆看系统底座
 
 网络通了，切到自己顺手的终端用 SSH 连上去，看看这套系统里面到底装了什么。
