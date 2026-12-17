@@ -18,9 +18,7 @@ From variables and relationships to workplace jargon, names help us point to thi
 
 <!-- DESC SEP -->
 
-## Only Two Hard Things
-
-There is an old joke in computer science: there are only two hard things in programming—cache invalidation and naming things.
+## A Faulty Map
 
 `a`, `b`, `data`, `temp`, or `flag1` and `flag2` when patience runs out. Giving a machine distinct identifiers is trivial; the hard part is letting the next person who opens the file see what a thing represents and where its responsibilities end.
 
@@ -68,8 +66,6 @@ The person signing the sheet handles numbers in a spreadsheet; the person leavin
 
 ## What a Name Leaves Out
 
-In software, we cannot live without abstraction. When we call `sort()`, we rarely care which algorithm runs underneath—until the day our data needs a stable sort, and we have to open the documentation to read the fine print.
+Software depends on abstraction. When we call `sort()`, we rarely care which algorithm runs underneath—until the day our data requires a stable sort and we have to open the documentation to read the fine print.
 
-Names in daily life are abstractions of the same kind. They spare us the exhaustion of explaining everything from scratch, and they always leave things out.
-
-Using a name for its speed, while pausing when it matters to ask what was left on the cutting-room floor, is how we keep our own words from thinking for us.
+Everyday names work the same way. They save us from explaining everything from scratch, at the cost of hiding details behind the label. Convenience is fine; the trouble starts when we forget to lift the lid at the moment those omitted details begin to matter.
