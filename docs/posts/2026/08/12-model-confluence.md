@@ -107,7 +107,7 @@ curl.exe http://127.0.0.1:8080/v1/chat/completions `
 | [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) | CLI 账号代理 | OAuth 账号接入与兼容接口 |
 | [GT AI Gateway](https://github.com/alexazhou/gt_ai_gateway) | 轻量协议网关 | 协议转换、缓存与可视化 |
 
-如果你需要的不是多租户分发和计费，而是想在自己的机器上把散乱的协议、供应商和排错日志归拢到一处，欢迎试试模汇：
+如果你想在自己的机器上用单个可执行文件把散乱的协议、供应商和排错日志归拢到一处，欢迎试试模汇：
 
 - **GitHub 仓库**：[Sanjeever/model-confluence](https://github.com/Sanjeever/model-confluence)
 - **安装包与镜像**：[GitHub Releases](https://github.com/Sanjeever/model-confluence/releases/latest)
