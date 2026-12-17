@@ -52,7 +52,7 @@ Once those boundaries are back in place, the real engineering questions can begi
 
 In technical reading, the biggest time sink is rarely obvious gibberish—it is the suspiciously tidy overview: project names spelled right, buzzwords in place, a bulleted feature list, and a warm closing paragraph about the future of the ecosystem. The sentences glide right along, yet there is zero trace of anyone running a command or hitting a real edge case.
 
-Rephrasing a README at three times its original length and crowning it “the new standard” takes seconds. Reading it feels like chewing styrofoam: smooth going down, nothing left in your stomach. If you take “drop-in replacement” at face value and start a migration, every minute saved on reading is paid back with interest when you hit the first undocumented limitation.
+Rephrasing a README at three times its original length and crowning it “the new standard” takes seconds. The prose reads smoothly enough, yet if you take “drop-in replacement” at face value and start a migration, every minute saved on reading gets paid back with interest when you hit the first undocumented limitation.
 
 And when a headline warns “Learn X before it’s too late,” one question is usually enough to break the spell: *Do I have a real problem on my desk today that needs this?*
 
@@ -66,6 +66,4 @@ When evaluating a tool for a real task, I ask it to work like a research assista
 
 > Read this project’s official documentation, release notes, and open issues to see whether it can handle my task: [specific task]. List the relevant versions, prerequisites, and known limitations, and attach a direct link to the source for each claim. If something isn’t covered in the docs, say so plainly.
 
-Then I click the two or three links that actually affect my decision.
-
-Whenever you finish a technical article or paper, being able to answer three short questions means your time was well spent: **What is the exact claim? Where is the primary source? And which conditions have to stay attached for that claim to hold?**
+Then I click the two or three links that actually affect my decision. Checking three things is usually enough: what exactly is being claimed, where the primary source sits, and which conditions have to stay attached for that claim to hold.
