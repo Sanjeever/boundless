@@ -6,7 +6,7 @@ tags:
   - Programming
   - AI
   - Architecture
-description: When AI is a daily collaborator, good architecture is no longer the one with the most layers, but the one with the shortest path from reading to local verification.
+description: When AI is a daily collaborator, maintainable architecture favors short edit paths and local verification over layers built for ceremony.
 outline: deep
 aside: true
 ---
@@ -15,7 +15,7 @@ aside: true
 
 <!-- DESC SEP -->
 
-When AI is a daily collaborator, good architecture is no longer the one with the most layers, but the one with the shortest path from reading to local verification.
+When AI is a daily collaborator, maintainable architecture favors short edit paths and local verification over layers built for ceremony.
 
 <!-- DESC SEP -->
 
@@ -55,8 +55,6 @@ When a module has clear inputs and outputs and few hidden global rules, both hum
 
 Maintainability shows up most clearly when you can verify a change locally, then trace its outward effects along explicit interfaces.
 
-## Avoiding the Opposite Extreme
+## Complexity Worth Keeping
 
-Keeping things simple does not mean dumping the whole application into a single file.
-
-Multi-tenant isolation, plugin systems, shared cross-client protocols, and independent deployment carry genuine complexity of their own. Those problems still call for modular boundaries; what we can gladly leave behind is the ceremonial scaffolding built only to make a codebase look “enterprise.”
+Multi-tenant isolation, plugin systems, shared cross-client protocols, and independent deployment carry genuine complexity of their own. Those problems still call for modular boundaries; what deserves to go is ceremonial scaffolding built only to make a codebase look “enterprise.”
