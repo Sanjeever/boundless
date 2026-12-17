@@ -24,9 +24,9 @@ aside: true
 
 代码能跑，界面也没破绽，结果却完全用不上。想把这类偏差理清楚，不妨借用软件工程里的三个词：`Intent`、`Spec` 和 `Impl`。
 
-- **[Intent（意图）](https://dictionary.cambridge.org/dictionary/english/intent)** 是你心里真正想解决的事：月底把销售账对平，少干点一页页复制粘贴的苦力活。
-- **[Spec（规格）](https://dictionary.cambridge.org/dictionary/english/specification)** 是把意图翻译成可检验的约定：导出当前筛选条件下的全部明细，金额保留两位小数，末尾合计必须与页面顶部的汇总一致。
-- **[Impl（实现）](https://dictionary.cambridge.org/us/dictionary/english/implementation)** 则是落到代码里的具体做法：复用筛选查询、去掉分页限制、流式生成表格并返回下载。
+- **Intent（意图）**是你心里真正想解决的事：月底把销售账对平，少干点一页页复制粘贴的苦力活。
+- **Spec（规格）**是把意图翻译成可检验的约定：导出当前筛选条件下的全部明细，金额保留两位小数，末尾合计必须与页面顶部的汇总一致。
+- **Impl（实现）**则是落到代码里的具体做法：复用筛选查询、去掉分页限制、流式生成表格并返回下载。
 
 软件成型的过程，就是沿着 `Intent → Spec → Impl` 一步步收窄的过程。
 
@@ -48,11 +48,7 @@ Vibe Coding 最迷人的地方是快，最容易踩坑的地方也是快。
 
 所以把任务交给 AI 之前，花半分钟把两头定住很划算：
 
-1. **先交底用途**：“我要在月底核对销售额，不想一页页翻着复制。”
-2. **让它先列规格再写代码**：像 [GitHub Spec Kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/) 提倡的那样，先让 AI 把边界条件和验收方式列成几条短句，你扫一眼确认没跑偏，再让它动手改代码。
+1. **先交底用途**：“我要在月底核对整个季度的销售额，不想一页页翻着复制。”
+2. **让它先列规格再写代码**：像 [GitHub Spec Kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/) 提倡的那样，先让 AI 把边界条件和验收方式列成几条短句，确认没跑偏再动代码。
 
-下次给 Coding Agent 派活前，不妨先在心里过一遍这三句话：
-
-> 我到底想解决什么麻烦？
-> 改完之后看到什么才算完事？
-> 拿什么测试或操作能一眼验出来？
+动手前把这三件事说清楚——要解决什么麻烦、做到哪一步算完、怎么验出来——返工就会少得多。
