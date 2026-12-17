@@ -76,7 +76,7 @@ Even after weights are frozen, there is another axis to scale: spending more com
 
 In a [2024 study](https://arxiv.org/html/2408.03314v1) on the MATH benchmark, Snell et al. compared verifier-guided step search and iterative self-revision against brute-force sampling (noting the separate cost of difficulty estimation in [Section 3.2 and Appendix C](https://arxiv.org/html/2408.03314v1#S3.SS2)).
 
-Pretraining compute is like years of study that raise your baseline on every question; test-time compute is the extra scratch paper you pull out for the hardest problem on the exam.
+The two budgets trade off cleanly: pretraining compute is paid once and amortized across every future query, whereas test-time compute scales on demand for harder prompts without inflating the base model for easy ones.
 
 ## Where the Curve Runs Out
 
@@ -86,5 +86,3 @@ Empirical curves have natural boundaries too (as Kaplan et al. noted in [Appendi
 - **Shifting recipes and data ceilings**: Change the architecture or exhaust high-quality text, and the old fit has to be re-measured.
 
 Whenever someone asks whether scaling laws have hit a wall, it helps to separate three distinct claims: has pretraining loss stopped following the power law, has lower loss stopped translating into downstream capability, or has the next tick on the curve simply grown too expensive to justify?
-
-What scaling laws really gave the field is a way to turn brute-force optimism into back-of-the-envelope engineering. What lies past the edge of the chart still belongs to the next experiment.
