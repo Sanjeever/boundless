@@ -132,11 +132,9 @@ Try turning the bargain around. If dying for beauty or dying for truth only coun
 
 The world above ground likes to balance sacrifice with remembrance, as though a carved monument could flip an earlier `failed` into a posthumous win. Dickinson wipes away that settlement with a coat of moss. Posterity will not keep the vigil, and even the talk underground runs out of time.
 
-Take away the promise of permanence, and that single night (`met a Night`) takes on its real weight, while that abrupt cut at line six falls into place. Before the moss reached their lips, someone who had lost everything in the pursuit of beauty lay down in a cold narrow room, freed at last from having to justify a life to the living; and right next door lay someone who had lost everything for truth, who asked a soft question through the wall, listened to the answer, and said, we are family.
+Take away the promise of permanence, and that single night (`met a Night`) takes on its real weight, along with the abrupt cut at line six. Names (`Our names`) belong to passersby up on the grass. Moss can erase public recognition and seal future speech, yet it cannot unsay the words already spoken through the wall. Two earthly failures recognized each other in the dark, and that night has already happened.
 
-Names (`Our names`) are labels meant for passersby up on the grass. Covering the headstone erases public recognition; sealing the lips ends future speech, yet it cannot unsay the words already spoken in the dark. The night when two solitary failures found out they were neither crazy nor alone has already happened.
-
-Dickinson published only ten poems during her lifetime, most of them altered without her consent. Sewing these twelve lines into a booklet in the turbulent autumn of 1862 and shutting them in a drawer, she understood the speed of moss better than anyone. She left the marble urn to Keats, folded a sheet of letter paper into a narrow room of her own, and lay still, waiting for some future reader to hit upon `Themself are One` at night, or catch that quiet answer at the far end of a wordless wall of sound, and tap back through a century of wall.
+Dickinson published only ten poems during her lifetime, most of them altered without her consent. Sewing these twelve lines into a booklet in the autumn of 1862 and shutting them in a drawer, she knew the speed of moss well enough. She left the marble urn to Keats, folded a sheet of stationery into a narrow room of her own, and lay still, waiting for a reader a century later to stumble on `Themself are One`—or catch that quiet answer at the far end of a wordless wall of sound—and tap back through the stone.
 
 <style scoped>
 .poem-folio {
