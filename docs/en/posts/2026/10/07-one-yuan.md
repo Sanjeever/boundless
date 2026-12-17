@@ -264,26 +264,6 @@ Only after the woman had walked away did he turn to Chen Yu and say:
 
 Outside the window, ten million lights came on across the city that had grown out of a village.
 
-In the distance, a two-hundred-thousand-ton cargo ship was leaving the harbor.
-
-Farther away, the war had not ended.
-
-A rocket was rising from a launch site in another province.
-
-The stock market had already closed.
-
-A delivery rider was waiting at a red light.
-
-Someone was applying to emigrate.
-
-Someone was studying for the civil service exam.
-
-Someone in a livestream had just sold the ten-thousandth piece of clothing that evening.
-
-Someone was being born in a hospital.
-
-Someone was deleting a résumé in a rented room.
-
 In a server room somewhere, artificial intelligence was still calculating.
 
 Chen Yu closed the computer.
