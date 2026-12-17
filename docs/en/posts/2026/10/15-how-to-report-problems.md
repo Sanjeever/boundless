@@ -28,8 +28,6 @@ When a message arrives with four words, debugging cannot start until after three
 
 > In the daily sales report, selecting October 14 and clicking Export downloads an Excel file with column headers only. The table on screen shows 28 rows, and exports earlier this week included them. Attached are the file and a screenshot.
 
-Now I know which page to open, which date to test, and what went wrong.
-
 ## A Photo of a Failed Payment
 
 > [A camera photo of a screen reading “Payment failed”]
@@ -94,12 +92,11 @@ Every bug report ultimately needs to answer three small questions: **where it ha
 
 ::: details Further Reading
 
-- [How to Ask Questions the Smart Way](https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way/blob/main/README-zh_CN.md)
-- [How to Report Bugs Effectively](https://www.chiark.greenend.org.uk/~sgtatham/bugs-cn.html)
+- [How to Ask Questions the Smart Way](http://www.catb.org/~esr/faqs/smart-questions.html)
+- [How to Report Bugs Effectively](https://www.chiark.greenend.org.uk/~sgtatham/bugs.html)
 - [The XY Problem](https://xyproblem.info/)
 - [Minimal, Reproducible Example](https://stackoverflow.com/help/minimal-reproducible-example)
-- [No Hello](https://nohello.net/zh-cn/)
-- [Don't Ask to Ask](https://dontasktoask.com/zh-cn/)
-- [Stop-Ask-Questions-The-Stupid-Ways](https://github.com/tangx/Stop-Ask-Questions-The-Stupid-Ways)
+- [No Hello](https://nohello.net/en/)
+- [Don't Ask to Ask](https://dontasktoask.com/)
 
 :::
