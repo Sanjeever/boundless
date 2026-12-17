@@ -100,7 +100,9 @@ To describe that suffocating stall, her narrator Esther Greenwood reaches for a 
 
 What makes a glass bell jar cruel is its transparency.
 
-From the inside you can still watch the world turning cleanly—including the narrow script postwar America handed ambitious young women, cheering them through college prizes while expecting them to fold quietly into suburban kitchens and marriage afterward. Anyone looking in through the glass sees a poised, intact young woman with nothing visibly broken. Only the air fails to circulate. Every breath of doubt bounces off the curved glass and goes straight back into the lungs, sourer each time around. Esther's jar is the physical twin of the closed skull "Mad Girl's Love Song" had already built in meter.
+From the inside you can watch the world turning cleanly, including the narrow script postwar America handed ambitious young women: cheering them through college prizes while expecting them to fold quietly into suburban kitchens and marriage afterward. Anyone looking in through the glass sees a poised young woman with nothing visibly broken.
+
+Only the air fails to circulate. Every breath of doubt bounces off the curved glass and goes straight back into the lungs, sourer each time around. Esther's jar is the physical twin of the closed skull "Mad Girl's Love Song" had already built in meter.
 
 After months of treatment at a hospital modeled on McLean, Esther feels the dome lifted a few feet above her head near the end of the novel, letting fresh air move again. The book stops without promising immunity, leaving a level question hanging overhead: how could she know that someday—at college, in Europe, somewhere, anywhere—the bell jar would not descend again?
 
@@ -108,7 +110,7 @@ After months of treatment at a hospital modeled on McLean, Esther feels the dome
 
 In life, Plath did push out from under that dome, and walked a long way.
 
-She returned to Smith, graduated _summa cum laude_ in 1955, and sailed to Newnham College, Cambridge on a Fulbright scholarship. At a noisy Cambridge magazine launch party in February 1956 she met the young English poet [Ted Hughes](https://en.wikipedia.org/wiki/Ted_Hughes); four months later they married in London. In 1960 she gave birth to their daughter Frieda and published her first poetry collection, _The Colossus_—disciplined, formal, worked over with a dictionary at her elbow. Their son Nicholas arrived two years later.
+She returned to Smith, graduated _summa cum laude_ in 1955, and sailed to Newnham College, Cambridge on a Fulbright scholarship. At a Cambridge magazine launch party in February 1956 she met the English poet [Ted Hughes](https://en.wikipedia.org/wiki/Ted_Hughes); four months later they married in London. In 1960 she gave birth to their daughter Frieda and published her formal, tightly worked first collection, _The Colossus_. Their son Nicholas arrived two years later.
 
 The floor gave way again in the summer and autumn of 1962, when Hughes began an affair with Assia Wevill and their marriage collapsed at their country house in Devon.
 
@@ -144,9 +146,9 @@ When Ted Hughes edited _The Collected Poems_ in 1981—the volume that won Plath
 
 Those nineteen college lines escaped oblivion, and went on to become one of her most widely loved poems, thanks to an appendix at the back of another book. When _The Bell Jar_ finally overcame her mother Aurelia's long resistance and came out in the United States under Sylvia Plath's own name in 1971, researcher Lois Ames closed the volume with a biographical note that printed "Mad Girl's Love Song" in full. Generations of readers finished Esther Greenwood's story, turned one last page, and met the twenty-year-old who lived through it.
 
-No one can reach across the decades to shut the gas tap in the kitchen at 23 Fitzroy Road, however hoarsely a song shouts "`Sylvia, get your head out of the oven`."
+No one can reach across the decades to shut the gas tap at 23 Fitzroy Road, however hoarsely a song shouts "`Sylvia, get your head out of the oven`."
 
-What a reader can pull back is their own gaze. Step away from the oven door, walk ten years backward to a dormitory room in Northampton on February 21, 1953, and there sits a twenty-year-old stood up on a winter weekend, writing home that life makes her want to cry, refusing to cry, and locking nineteen lines into strict rhyme instead. Whenever arbitrary blackness galloped in over the ten years that followed, those hand-forged lines were how she pushed the glass bell jar up another inch and won herself a breath of clear air.
+What a reader can still pull back is their own gaze. Step away from the oven door, walk ten years backward to a dormitory room in Northampton on February 21, 1953, and there sits a twenty-year-old stood up on a winter weekend, writing home that life makes her want to cry, refusing to cry, and locking nineteen lines into strict rhyme instead.
 
 <style scoped>
 .poem-folio {
