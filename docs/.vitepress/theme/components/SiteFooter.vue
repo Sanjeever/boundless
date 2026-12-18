@@ -42,9 +42,9 @@ a {
 }
 
 .site-footer {
-  width: min(780px, 100%);
+  width: min(var(--boundless-width), 100% - 64px);
   margin-inline: auto;
-  padding: 20px clamp(20px, 4vw, 36px) 32px;
+  padding-block: 20px 32px;
   justify-content: space-between;
   color: color-mix(in srgb, var(--vp-c-text-3) 65%, var(--vp-c-text-2));
   font-size: 13px;

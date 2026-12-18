@@ -9,6 +9,7 @@ export default defineConfig({
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     logo: '/logo.png',
+    siteTitle: '无垠 <i>Boundless</i>',
     nav: [
       { text: 'Blog', link: '/en/' },
       { text: 'Archive', link: '/en/archive', activeMatch: '/en/archive' },

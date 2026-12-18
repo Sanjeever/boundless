@@ -12,27 +12,33 @@
   --vp-font-family-mono:
     'FiraCode', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 纸墨阶 (Ink & Paper) 浅色配色 */
-  --vp-c-bg: #ffffff;
-  --vp-c-bg-alt: #f8f8f7;
+  --boundless-serif:
+    Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC',
+    'Source Han Serif SC', SimSun, serif;
+  --boundless-width: 1080px;
+  --boundless-page-top: clamp(32px, 5vw, 72px);
+  --boundless-sun: #de4926;
+  --vp-nav-height: 76px;
+
+  --vp-c-bg: #faf9f5;
+  --vp-c-bg-alt: #f3f1ea;
   --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: #f4f4f2;
-  --vp-c-text-1: #1a1a1a;
-  --vp-c-text-2: #383838;
-  --vp-c-text-3: #6e6e6e;
-  --vp-c-divider: rgba(0, 0, 0, 0.08);
-  --vp-c-border: rgba(0, 0, 0, 0.12);
+  --vp-c-bg-soft: #efeee7;
+  --vp-c-text-1: #182523;
+  --vp-c-text-2: #414944;
+  --vp-c-text-3: #686b63;
+  --vp-c-divider: rgb(27 42 38 / 15%);
+  --vp-c-border: rgb(27 42 38 / 26%);
   --vp-c-gutter: var(--vp-c-bg);
 
-  /* 克制的学术墨水蓝强调色 */
-  --vp-c-brand-1: #4a90e2;
-  --vp-c-brand-2: #2f6fb8;
-  --vp-c-brand-3: #6aa9ee;
-  --vp-c-brand-soft: rgba(74, 144, 226, 0.08);
+  --vp-c-brand-1: #b33819;
+  --vp-c-brand-2: #952e15;
+  --vp-c-brand-3: #c34322;
+  --vp-c-brand-soft: rgb(204 71 33 / 9%);
 
   --boundless-radius: 4px;
-  --boundless-accent-soft: rgba(74, 144, 226, 0.08);
-  --boundless-surface-strong: #ebebea;
+  --boundless-accent-soft: var(--vp-c-brand-soft);
+  --boundless-surface-strong: #e6e4dc;
   --boundless-media-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 
   --td-brand-color: var(--vp-c-brand-1) !important;
@@ -43,24 +49,20 @@
 }
 
 .dark {
-  /* 纯黑冷峻深色配色 */
-  --vp-c-bg: #0d0d0d;
-  --vp-c-bg-alt: #141414;
-  --vp-c-bg-elv: #1a1a1a;
-  --vp-c-bg-soft: #181818;
-  --vp-c-text-1: #f2f2f2;
-  --vp-c-text-2: #aaaaaa;
-  --vp-c-text-3: #777777;
-  --vp-c-divider: rgba(255, 255, 255, 0.08);
-  --vp-c-border: rgba(255, 255, 255, 0.12);
-
-  --vp-c-brand-1: #6aa9ee;
-  --vp-c-brand-2: #8cc0f5;
-  --vp-c-brand-3: #4a90e2;
-  --vp-c-brand-soft: rgba(106, 169, 238, 0.12);
-
-  --boundless-accent-soft: rgba(106, 169, 238, 0.12);
-  --boundless-surface-strong: #222222;
+  --vp-c-bg: #141b1a;
+  --vp-c-bg-alt: #111716;
+  --vp-c-bg-elv: #222c2a;
+  --vp-c-bg-soft: #202927;
+  --vp-c-text-1: #f3efe4;
+  --vp-c-text-2: #cdcfc7;
+  --vp-c-text-3: #a3aca5;
+  --vp-c-divider: rgb(240 237 223 / 15%);
+  --vp-c-border: rgb(240 237 223 / 26%);
+  --vp-c-brand-1: #ff906c;
+  --vp-c-brand-2: #ffb399;
+  --vp-c-brand-3: #e8714d;
+  --vp-c-brand-soft: rgb(255 144 108 / 12%);
+  --boundless-surface-strong: #2e3836;
   --boundless-media-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
@@ -81,6 +83,7 @@ body,
 }
 
 body {
+  min-width: 0;
   color: var(--vp-c-text-1);
   font-feature-settings: 'kern' 1;
   text-rendering: optimizeLegibility;
@@ -109,34 +112,33 @@ body {
 
 /* Navigation */
 .VPNavBar {
-  background: rgb(255 255 255 / 96%) !important;
-  border-bottom: 1px solid var(--vp-c-divider) !important;
-  box-shadow: none !important;
-}
-
-.dark .VPNavBar {
-  background: rgb(13 13 13 / 96%) !important;
-  border-bottom: 1px solid var(--vp-c-divider) !important;
+  --vp-nav-bg-color: var(--vp-c-bg);
 }
 
 .VPNavBar .container {
-  max-width: 1280px !important;
+  max-width: var(--boundless-width);
 }
 
-.VPNavBar .content-body {
-  background: transparent !important;
+.VPNavBar .VPNavBarSearch {
+  flex-grow: 0;
+  padding: 0 10px 0 0;
 }
 
 .VPNavBarTitle .title {
   border-bottom: 0 !important;
-  font-size: 20px !important;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font: 700 24px/1 var(--boundless-serif);
+}
+
+.VPNavBarTitle i {
+  margin-left: 5px;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
 }
 
 .VPNavBarTitle .logo {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   margin-right: 10px;
 }
 
@@ -148,17 +150,13 @@ body {
   transition: color 180ms ease;
 }
 
-.VPNavBarMenuLink:hover,
-.VPNavBarMenuLink.active {
-  color: var(--vp-c-text-1);
-}
-
-.VPNavBarMenuLink.active {
-  box-shadow: inset 0 -2px var(--vp-c-brand-1);
+.VPNavBar .VPNavBarMenuLink:is(:hover, .active) {
+  color: var(--vp-c-brand-1);
 }
 
 .VPNavBarSearch .DocSearch-Button {
   display: grid;
+  justify-content: center;
   width: 38px;
   height: 38px;
   min-width: 38px;
@@ -193,12 +191,13 @@ body {
 
 .VPLocalNav,
 .VPLocalNav .container {
-  background: rgb(255 255 255 / 96%) !important;
+  background: var(--vp-c-bg) !important;
 }
 
-.dark .VPLocalNav,
-.dark .VPLocalNav .container {
-  background: rgb(13 13 13 / 96%) !important;
+.VPPage h1,
+.vp-doc :is(h1, h2, h3) {
+  font-family: var(--boundless-serif);
+  text-wrap: pretty;
 }
 
 /* Article reading system */
@@ -218,13 +217,12 @@ body {
 }
 
 .vp-doc h1 {
-  max-width: 20ch;
   margin: 0 0 28px;
   color: var(--vp-c-text-1);
   font-size: clamp(38px, 4.3vw, 50px);
   font-weight: 640;
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
 }
 
 .vp-doc h2 {
@@ -247,10 +245,12 @@ body {
 }
 
 .vp-doc .article-summary {
-  margin: 0 0 48px;
+  margin: 0 0 42px;
+  padding-left: 20px;
+  border-left: 2px solid var(--boundless-sun);
   color: var(--vp-c-text-2);
-  font-size: 22px;
-  line-height: 1.65;
+  font-size: 19px;
+  line-height: 1.8;
 }
 
 .vp-doc h1:has(+ .article-summary) {
@@ -404,6 +404,10 @@ main > div > div > pre > code {
 }
 
 @media (max-width: 767px) {
+  :root {
+    --vp-nav-height: 64px;
+  }
+
   .VPNavBarTitle .logo {
     width: 28px;
     height: 28px;
@@ -411,7 +415,11 @@ main > div > div > pre > code {
   }
 
   .VPNavBarTitle .title {
-    font-size: 19px !important;
+    font-size: 21px;
+  }
+
+  .VPNavBarTitle i {
+    font-size: 18px;
   }
 
   .VPDoc {

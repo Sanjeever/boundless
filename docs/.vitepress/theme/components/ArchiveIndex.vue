@@ -31,7 +31,12 @@ function scrollToYear(year: string) {
   if (!inBrowser) return
   const target = document.getElementById(`year-${year}`)
   if (target) {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    target.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+      block: 'start',
+    })
   }
 }
 
@@ -73,7 +78,6 @@ const copy = computed(() =>
           <span class="year-count">({{ item.count }})</span>
         </button>
       </nav>
-      <hr class="head-rule" />
     </header>
 
     <!-- Timeline Content -->
@@ -82,10 +86,7 @@ const copy = computed(() =>
       :id="`year-${year}`"
       :key="year"
       class="archive-year">
-      <div class="year-heading">
-        <h2>{{ year }}</h2>
-        <span class="year-badge">{{ yearPosts.length }}</span>
-      </div>
+      <h2>{{ year }}</h2>
 
       <div class="archive-posts">
         <a
@@ -105,15 +106,20 @@ const copy = computed(() =>
 
 <style scoped>
 .archive-index {
-  width: min(780px, 100%);
-  min-height: 100dvh;
+  width: min(900px, 100%);
   margin-inline: auto;
-  padding: calc(var(--vp-nav-height) + 48px) clamp(20px, 4vw, 36px) 112px;
+  padding: var(--boundless-page-top) clamp(20px, 4vw, 36px) 80px;
 }
 
 /* Header */
 .archive-header {
-  margin-bottom: 48px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--vp-c-text-1);
 }
 
 .archive-header h1 {
@@ -125,76 +131,44 @@ const copy = computed(() =>
   line-height: 1.15;
 }
 
-.head-rule {
-  width: 100%;
-  margin: 24px 0 0;
-  border: 0;
-  height: 1px;
-  background-color: var(--vp-c-text-1);
-  opacity: 0.12;
-}
-
 /* Year Scrubber */
 .year-scrubber {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 16px;
 }
 
 .year-btn {
   display: inline-flex;
   gap: 4px;
   align-items: baseline;
-  padding: 3px 8px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--boundless-radius);
-  background: var(--vp-c-bg-soft);
+  padding-block: 6px;
   color: var(--vp-c-text-2);
   font-family: var(--vp-font-family-mono);
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
-  transition: all 150ms ease;
 }
 
 .year-btn:hover {
-  border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
 
 .year-count {
   font-size: 11px;
-  opacity: 0.65;
+  color: var(--vp-c-text-3);
 }
 
 /* Year Section */
 .archive-year {
-  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 20% minmax(0, 1fr);
+  margin-top: 36px;
   scroll-margin-top: calc(var(--vp-nav-height) + 36px);
 }
 
-.year-heading {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  margin-bottom: 16px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.year-heading h2 {
-  margin: 0;
+.archive-year h2 {
   color: var(--vp-c-brand-1);
-  font-family: var(--vp-font-family-mono);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.year-badge {
-  color: var(--vp-c-text-3);
-  font-family: var(--vp-font-family-mono);
-  font-size: 11px;
+  font: italic 28px/1.5 var(--boundless-serif);
 }
 
 /* Posts List */
@@ -206,11 +180,11 @@ const copy = computed(() =>
 .post-link {
   display: flex;
   align-items: baseline;
-  gap: 16px;
-  padding-block: 8px;
-  border-bottom: 1px dashed var(--vp-c-divider);
+  gap: 24px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
   color: var(--vp-c-text-1);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.5;
   text-decoration: none;
   transition: border-color 150ms ease;
@@ -239,9 +213,13 @@ const copy = computed(() =>
 }
 
 @media (max-width: 640px) {
+  .archive-year {
+    display: block;
+    margin-top: 24px;
+  }
+
   .post-link {
-    flex-direction: column;
-    gap: 4px;
+    gap: 16px;
   }
 }
 </style>

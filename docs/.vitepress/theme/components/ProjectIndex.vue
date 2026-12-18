@@ -514,7 +514,7 @@ function markScreenshotError(id: string) {
   --plate-hover-shadow: 0 2px 6px rgb(0 0 0 / 7%), 0 16px 36px rgb(0 0 0 / 9%);
   inline-size: min(880px, 100%);
   margin-inline: auto;
-  padding-block: calc(var(--vp-nav-height) + 48px) 112px;
+  padding-block: var(--boundless-page-top) 112px;
   padding-inline: clamp(20px, 4vw, 36px);
 }
 
@@ -817,7 +817,7 @@ function markScreenshotError(id: string) {
 
 @media (max-width: 720px) {
   .projects-paper {
-    padding-block: calc(var(--vp-nav-height) + 32px) 80px;
+    padding-block-end: 80px;
   }
 
   .projects-header {

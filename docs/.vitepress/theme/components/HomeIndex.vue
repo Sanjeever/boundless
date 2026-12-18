@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, useRoute } from 'vitepress'
+import { ArrowRightIcon, ArrowRightUpIcon } from 'tdesign-icons-vue-next'
 import { data as postsEn } from '../posts-en.data.mts'
 import { data as postsZh } from '../posts.data.mts'
 
@@ -26,41 +27,31 @@ const currentPosts = computed(() => {
   return posts.value.slice(start, start + PAGE_SIZE)
 })
 
-interface YearGroup {
-  year: string
-  posts: (typeof posts.value)[number][]
-}
-
-const groupedPosts = computed<YearGroup[]>(() => {
-  const groups: YearGroup[] = []
-  let currentYear = ''
-  let currentGroup: YearGroup | null = null
-
-  for (const post of currentPosts.value) {
-    const year = post.date.year || 'Earlier'
-    if (year !== currentYear) {
-      currentYear = year
-      currentGroup = { year, posts: [post] }
-      groups.push(currentGroup)
-    } else if (currentGroup) {
-      currentGroup.posts.push(post)
-    }
-  }
-
-  return groups
-})
+const lead = computed(() => currentPage.value === 1 && currentPosts.value[0])
+const listedPosts = computed(() =>
+  lead.value ? currentPosts.value.slice(1) : currentPosts.value
+)
 
 const copy = computed(() =>
   isEnglish.value
     ? {
-        brand: 'Boundless',
+        latest: 'Latest',
+        read: 'Read article',
+        index: 'Recent writing',
+        archive: 'All articles',
+        cover:
+          'A vermilion sun over clouds, Mount Fuji, waves and record grooves',
         pageTitle: (page: number) => `Index · Page ${page}`,
         previous: '← Prev',
         next: 'Next →',
         pagination: 'Pagination',
       }
     : {
-        brand: '无垠',
+        latest: '最新文章',
+        read: '阅读全文',
+        index: '近期文章',
+        archive: '全部归档',
+        cover: '朱红色落日横跨暮云、富士山、海浪与唱片刻纹的拼贴画',
         pageTitle: (page: number) => `文章目次 · 第 ${page} 页`,
         previous: '← 上一页',
         next: '下一页 →',
@@ -81,47 +72,60 @@ function dateTime(timestamp: number) {
 
 <template>
   <main class="home-paper">
-    <!-- Header: 纸墨排印的经典居中/简约头部 -->
-    <header class="paper-header">
-      <div v-if="currentPage === 1" class="header-intro">
-        <h1 class="site-title">{{ copy.brand }}</h1>
+    <article v-if="lead" class="lead">
+      <div>
+        <div class="lead-meta">
+          <span>{{ copy.latest }}</span>
+          <time :datetime="dateTime(lead.date.time)">
+            {{ lead.date.string }}
+          </time>
+        </div>
+        <h1>
+          <a :href="lead.url">{{ lead.title }}</a>
+        </h1>
+        <div v-if="lead.excerpt" class="excerpt" v-html="lead.excerpt" />
+        <span class="read-link" aria-hidden="true">
+          {{ copy.read }}
+          <ArrowRightIcon size="20px" />
+        </span>
       </div>
-      <div v-else class="header-subpage">
-        <h1 class="subpage-title">{{ copy.pageTitle(currentPage) }}</h1>
-      </div>
-      <hr class="head-rule" />
-    </header>
+      <img
+        class="cover"
+        src="/images/boundless.webp"
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        :alt="copy.cover" />
+    </article>
 
-    <!-- Post Chronological Index: 纯粹的目次年鉴 -->
-    <section class="index-section" aria-label="Articles">
-      <div v-for="group in groupedPosts" :key="group.year" class="post-group">
-        <h2 class="group-year">{{ group.year }}</h2>
-
-        <ul class="post-list">
-          <li v-for="post in group.posts" :key="post.url" class="post-item">
-            <a :href="post.url" class="post-link">
-              <span class="post-title">{{ post.title }}</span>
-            </a>
-
-            <div class="post-meta">
-              <span v-if="post.tags && post.tags.length" class="post-tags">
-                <span
-                  v-for="tag in post.tags.slice(0, 2)"
-                  :key="tag"
-                  class="post-tag">
-                  #{{ tag }}
-                </span>
-              </span>
-              <time :datetime="dateTime(post.date.time)" class="post-date">
-                {{ post.date.string || post.date.monthDay }}
-              </time>
-            </div>
-          </li>
-        </ul>
-      </div>
+    <section v-if="listedPosts.length" aria-labelledby="index-title">
+      <header class="index-heading">
+        <h2 v-if="lead" id="index-title">{{ copy.index }}</h2>
+        <h1 v-else id="index-title">{{ copy.pageTitle(currentPage) }}</h1>
+        <a :href="`${homePath}archive`">
+          {{ copy.archive }}
+          <ArrowRightUpIcon size="16px" aria-hidden="true" />
+        </a>
+      </header>
+      <ul class="post-list">
+        <li v-for="post in listedPosts" :key="post.url">
+          <a :href="post.url" class="post-link">
+            <time :datetime="dateTime(post.date.time)">
+              {{ post.date.string }}
+            </time>
+            <span class="post-title">{{ post.title }}</span>
+            <span class="post-tags">
+              {{ post.tags.slice(0, 2).join(' · ') }}
+            </span>
+            <ArrowRightUpIcon
+              class="post-arrow"
+              size="18px"
+              aria-hidden="true" />
+          </a>
+        </li>
+      </ul>
     </section>
 
-    <!-- Pagination: 简洁打字机翻页 -->
     <nav
       v-if="totalPages > 1"
       class="paper-pagination"
@@ -159,66 +163,134 @@ function dateTime(timestamp: number) {
 
 <style scoped>
 .home-paper {
-  width: min(780px, 100%);
+  width: min(var(--boundless-width), 100% - 64px);
   margin-inline: auto;
-  padding: calc(var(--vp-nav-height) + 48px) clamp(20px, 4vw, 36px) 96px;
+  padding-block: clamp(36px, 4.5vw, 72px) 88px;
 }
 
-/* Header */
-.paper-header {
-  margin-bottom: 32px;
+.lead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+  margin-bottom: clamp(56px, 6vw, 88px);
 }
 
-.header-intro {
-  padding-top: 12px;
-}
-
-.site-title {
-  margin: 0;
-  color: var(--vp-c-text-1);
-  font-size: clamp(34px, 5vw, 44px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.subpage-title {
-  margin: 0;
-  color: var(--vp-c-text-1);
-  font-size: clamp(26px, 3.5vw, 32px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.head-rule {
-  width: 100%;
-  margin: 28px 0 0;
-  border: 0;
-  height: 1px;
-  background-color: var(--vp-c-text-1);
-  opacity: 0.12;
-}
-
-/* Post Chronological Index */
-.index-section {
+.lead-meta,
+.read-link,
+.index-heading,
+.index-heading a {
   display: flex;
-  flex-direction: column;
-  gap: 36px;
+  align-items: center;
 }
 
-.post-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.group-year {
-  margin: 0 0 16px;
-  color: var(--vp-c-text-3);
-  font-family: var(--vp-font-family-mono);
+.lead-meta {
+  gap: 18px;
   font-size: 13px;
+}
+
+.lead-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vp-c-brand-1);
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+}
+
+.lead-meta span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--boundless-sun);
+  border-radius: 50%;
+}
+
+time {
+  color: var(--vp-c-text-3);
+  font: 12px/1.6 var(--vp-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.lead h1 {
+  margin-block: 18px;
+  font: 700 clamp(38px, 4.2vw, 60px)/1.2 var(--boundless-serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.lead h1 a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.excerpt {
+  position: relative;
+  color: var(--vp-c-text-2);
+  font-size: 16px;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+.excerpt :deep(p) {
+  margin: 0;
+}
+
+.excerpt :deep(a) {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+:lang(en) .excerpt {
+  font: 18px/1.6 var(--boundless-serif);
+}
+
+.read-link {
+  gap: 10px;
+  width: fit-content;
+  margin-top: 26px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.read-link svg {
+  color: var(--vp-c-brand-1);
+  transition: transform 180ms ease;
+}
+
+.lead:has(a:is(:hover, :focus-visible)) .read-link svg {
+  transform: translateX(5px);
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.62;
+  object-fit: cover;
+  object-position: 57% center;
+}
+
+.index-heading {
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--vp-c-text-1);
+}
+
+.index-heading :is(h1, h2) {
+  font: 700 26px/1.3 var(--boundless-serif);
+  letter-spacing: -0.025em;
+}
+
+.index-heading a {
+  gap: 6px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .post-list {
@@ -227,70 +299,37 @@ function dateTime(timestamp: number) {
   list-style: none;
 }
 
-.post-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding-block: 10px;
-  border-bottom: 1px dashed var(--vp-c-divider);
-  transition: border-color 150ms ease;
-}
-
-.post-item:hover {
-  border-bottom-color: var(--vp-c-border);
-}
-
 .post-link {
-  flex: 1 1 360px;
-  color: var(--vp-c-text-1);
-  text-decoration: none;
-  font-size: 17px;
-  line-height: 1.55;
-  transition: color 150ms ease;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 24px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--vp-c-divider);
 }
 
 .post-title {
-  background-image: linear-gradient(
-    to right,
-    var(--vp-c-brand-1) 0%,
-    var(--vp-c-brand-1) 100%
-  );
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  background-repeat: no-repeat;
-  transition: background-size 220ms ease;
+  font: 600 20px/1.5 var(--boundless-serif);
+  overflow-wrap: anywhere;
 }
 
-.post-link:hover .post-title {
+.home-paper a:is(:hover, :focus-visible),
+.post-link:is(:hover, :focus-visible) .post-arrow {
   color: var(--vp-c-brand-1);
-  background-size: 100% 1px;
-}
-
-.post-meta {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  flex-shrink: 0;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
 }
 
 .post-tags {
-  display: flex;
-  gap: 8px;
+  color: var(--vp-c-text-3);
+  font-size: 13px;
 }
 
-.post-tag {
+.post-arrow {
   color: var(--vp-c-text-3);
-  opacity: 0.85;
+  transition: transform 180ms ease;
 }
 
-.post-date {
-  color: var(--vp-c-text-3);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.post-link:is(:hover, :focus-visible) .post-arrow {
+  transform: translate(2px, -2px);
 }
 
 /* Pagination */
@@ -299,9 +338,7 @@ function dateTime(timestamp: number) {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid var(--vp-c-divider);
+  margin-top: 36px;
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
 }
@@ -357,20 +394,59 @@ function dateTime(timestamp: number) {
   font-weight: 600;
 }
 
-@media (max-width: 640px) {
-  .post-item {
-    flex-direction: column;
-    gap: 4px;
-    padding-block: 8px;
+@media (max-width: 840px) {
+  .lead {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 48px;
+  }
+
+  .cover {
+    grid-row: 1;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-paper {
+    width: calc(100% - 40px);
+    padding-block: 20px 56px;
+  }
+
+  .lead h1 {
+    margin-block: 12px;
+  }
+
+  .read-link {
+    margin-top: 18px;
+  }
+
+  .index-heading :is(h1, h2) {
+    font-size: 22px;
   }
 
   .post-link {
-    flex: none;
+    grid-template-columns: auto 1fr 18px;
+    gap: 6px 16px;
+    padding-block: 18px;
   }
 
-  .post-meta {
-    justify-content: flex-start;
-    gap: 12px;
+  .post-title {
+    grid-area: 1 / 1 / 2 / 3;
+    font-size: 18px;
+  }
+
+  .post-tags {
+    font-size: 12px;
+  }
+
+  .post-arrow {
+    grid-area: 1 / 3;
+  }
+
+  .paper-pagination,
+  .page-numbers {
+    gap: 2px;
   }
 }
 </style>

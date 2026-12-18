@@ -292,7 +292,7 @@ const copy = computed(() =>
 .about-paper {
   width: min(740px, 100%);
   margin-inline: auto;
-  padding: calc(var(--vp-nav-height) + 48px) clamp(20px, 4vw, 36px) 112px;
+  padding: var(--boundless-page-top) clamp(20px, 4vw, 36px) 112px;
 }
 
 .about-header {
@@ -509,10 +509,6 @@ const copy = computed(() =>
 }
 
 @media (max-width: 640px) {
-  .about-paper {
-    padding-top: calc(var(--vp-nav-height) + 32px);
-  }
-
   .support {
     margin-top: 48px;
   }

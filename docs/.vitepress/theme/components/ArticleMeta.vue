@@ -50,11 +50,15 @@ const displayDate = computed(() => {
   flex-wrap: wrap;
   gap: 10px 24px;
   align-items: center;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   color: var(--vp-c-text-3);
   font-family: var(--vp-font-family-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+.article-meta time {
+  color: var(--vp-c-brand-1);
 }
 
 .article-meta > div {
