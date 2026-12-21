@@ -32,7 +32,7 @@ Building software is a journey along `Intent → Spec → Impl`.
 
 ## Two Arrows, Two Cracks
 
-As [jyy’s Generative Software Engineering notes](https://jyywiki.cn/GSE/2026/lect1.md) point out, every arrow in that chain is an act of translation—and every translation can lose something along the way.
+As [Yanyan Jiang’s Generative Software Engineering notes](https://jyywiki.cn/GSE/2026/lect1.md) point out, every arrow in that chain is an act of translation—and every translation can lose something along the way.
 
 The first crack sits between `Intent` and `Spec`. If you want to reconcile quarterly totals but only ask for “an export button,” data scope and rounding rules are left unspoken. Even if the code satisfies every word of your prompt, a single page of rows still leaves you stuck doing manual work.
 

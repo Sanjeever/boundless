@@ -30,13 +30,13 @@ When documentation and code disagree, the reflex is to update the docs to match 
 
 Continuing the example from [Intent and Code](/en/posts/2026/10/21-intent-spec-impl): if the team deliberately moved exports to background jobs, updating the integration guide is the right call. But if the spec required exporting *all* matching rows and the code accidentally exported only the first page, rewriting the docs to say “exports the current page only” canonizes a bug as a feature.
 
-As [jyy notes in *The Origins of Software Engineering*](https://jyywiki.cn/GSE/2026/lect5.md), **code tells you what the system does today, while agreed specifications tell you whether that behavior is right**. Check code and tests to verify response shapes; check requirements and commit history to verify whether a promise still holds.
+As [Yanyan Jiang notes in *The Origins of Software Engineering*](https://jyywiki.cn/GSE/2026/lect5.md), **code tells you what the system does today, while agreed specifications tell you whether that behavior is right**. Check code and tests to verify response shapes; check requirements and commit history to verify whether a promise still holds.
 
 ## Record the Decision and the Reason Behind It
 
 Docs that only describe *how* the code works go stale fast; docs that record *why* a choice was made stay useful for years.
 
-A single sentence beside the export docs—“Switched to async jobs because synchronous exports timed out past 100k rows; must still include all filtered rows”—captures both the constraint and the invariant (the core idea behind [jyy’s *Requirements and Architecture (1)*](https://jyywiki.cn/GSE/2026/lect6.md) and Michael Nygard’s [Architecture Decision Records](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)).
+A single sentence beside the export docs—“Switched to async jobs because synchronous exports timed out past 100k rows; must still include all filtered rows”—captures both the constraint and the invariant (the core idea behind [Yanyan Jiang’s *Requirements and Architecture (1)*](https://jyywiki.cn/GSE/2026/lect6.md) and Michael Nygard’s [Architecture Decision Records](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)).
 
 Six months later, anyone reading that line can tell which part is an implementation mechanism (`async jobs`) and which part is a non-negotiable promise (`all filtered rows`). Line-by-line descriptions of internal helper calls, on the other hand, can be deleted—the code already speaks for itself.
 
