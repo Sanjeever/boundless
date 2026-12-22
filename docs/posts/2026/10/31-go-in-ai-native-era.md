@@ -25,7 +25,7 @@ aside: true
 
 最轻的叫 [g3m-battery](https://github.com/Sanjeever/g3m-battery)，常驻在 Windows 任务栏右下角。我不愿为了看一眼漫步者 G3M Pro 鼠标的电量，在电脑上装一套几百兆的官方驱动，索性让 AI 用 [Go](https://go.dev/) 调 Windows 的 `SetupAPI` 和 `hid.dll`。程序每隔五秒往接收器发一串 64 字节的 HID 报文，再用 `gdi32.dll` 在内存里逐像素画出 32×32 的电池与闪电图标。翻开 [`go.mod`](https://github.com/Sanjeever/g3m-battery/blob/main/go.mod)，依赖只有孤零零一行 `golang.org/x/sys`。
 
-往上一层，是两个跨平台桌面客户端。[Port Sentinel](https://github.com/Sanjeever/port_sentinel) 年初原本[用 Flutter 写成](/posts/2026/01/15-port-sentinel-release)，十月被我[用 Go 和 Wails 重写了一遍](/posts/2026/10/23-port-sentinel-2)，去摸 Windows、macOS 与 Linux 各自底层的连接表、进程创建时间校验和按需提权；[Codex Deck](https://github.com/Sanjeever/codex-deck) 则替我打理多个 Codex CLI 账号的凭据切换、套餐额度、WebDAV 快照与本地会话检索。
+往上一层，是两个跨平台桌面客户端。[Port Sentinel](https://github.com/Sanjeever/port_sentinel) 年初原本用 Flutter 写成，十月被我[用 Go 和 Wails 重写了一遍](/posts/2026/10/23-port-sentinel)，去摸 Windows、macOS 与 Linux 各自底层的连接表、进程创建时间校验和按需提权；[Codex Deck](https://github.com/Sanjeever/codex-deck) 则替我打理多个 Codex CLI 账号的凭据切换、套餐额度、WebDAV 快照与本地会话检索。
 
 再往服务端走，有在三种主流大模型协议之间双向流式转换并留存报文轨迹的[模汇（Model Confluence）](/posts/2026/08/12-model-confluence)。私有仓库里还装着两件东西，一件是单机多用户企业 Agent 平台「企智盒」与它的 Ubuntu 宿主机 GPU 监控程序，另一件是前阵子[写过排障笔记](/posts/2026/10/11-ios-wechat-oauth-toolbar)的微信公众号闯关活动 H5。
 
@@ -45,7 +45,7 @@ Rob Pike 在 2012 年那篇[《Less is exponentially more》](https://commandcen
 
 拿 JavaScript、TypeScript 或 Python 来说，同样是拉取一批数据、过滤并并发处理异常，十个程序员能写出十种范式。有人偏爱类继承加装饰器，有人迷恋函数式管道与柯里化，有人嵌套好几层异步生成器，还有人在类型体操里流连忘返。
 
-当 Coding Agent 走进高自由度的代码库，很容易在半路迷失。它在 A 文件里模仿面向对象，到了 B 文件又切回函数式，跨文件修改时顺手幻觉出并不存在的语法糖；碰上装饰器、猴子补丁或宏展开这类藏在暗处的控制流，不把十几个关联文件全塞进上下文，连错误从哪一层冒出来都摸不清。我在[《AI 时代的软件架构》](/posts/2026/04/02-ai-era-software-architecture-principles)里写过，任何协作者动手前，都得先把因果链装进脑子或上下文窗口里。
+当 Coding Agent 走进高自由度的代码库，很容易在半路迷失。它在 A 文件里模仿面向对象，到了 B 文件又切回函数式，跨文件修改时顺手幻觉出并不存在的语法糖；碰上装饰器、猴子补丁或宏展开这类藏在暗处的控制流，不把十几个关联文件全塞进上下文，连错误从哪一层冒出来都摸不清。我在[《意图、文档与好改的代码》](/posts/2026/10/22-intent-docs-and-code)里写过，任何协作者动手前，都得先把因果链装进脑子或上下文窗口里。
 
 Go 几乎没给模型留出炫技的缝隙。
 

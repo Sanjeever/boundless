@@ -130,7 +130,7 @@ const groups = computed<ProjectGroup[]>(() => [
           },
           {
             label: copy.value.post,
-            url: `${localePrefix.value}/posts/2026/10/23-port-sentinel-2`,
+            url: `${localePrefix.value}/posts/2026/10/23-port-sentinel`,
           },
         ],
         screenshot: {
