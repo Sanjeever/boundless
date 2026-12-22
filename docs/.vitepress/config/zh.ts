@@ -15,6 +15,7 @@ export default defineConfig({
       { text: '归档', link: '/archive', activeMatch: '/archive' },
       { text: '项目', link: '/projects', activeMatch: '/projects' },
       { text: '唱片', link: '/albums', activeMatch: '/albums' },
+      { text: '提示词', link: '/prompts', activeMatch: '/prompts' },
       { text: '关于', link: '/about', activeMatch: '/about' },
     ],
     docFooter: {

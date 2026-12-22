@@ -15,6 +15,7 @@ export default defineConfig({
       { text: 'Archive', link: '/en/archive', activeMatch: '/en/archive' },
       { text: 'Projects', link: '/en/projects', activeMatch: '/en/projects' },
       { text: 'Albums', link: '/en/albums', activeMatch: '/en/albums' },
+      { text: 'Prompts', link: '/en/prompts', activeMatch: '/en/prompts' },
       { text: 'About', link: '/en/about', activeMatch: '/en/about' },
     ],
     outlineTitle: 'Contents',
