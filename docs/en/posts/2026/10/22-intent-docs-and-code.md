@@ -6,7 +6,7 @@ tags:
   - Software Engineering
   - Architecture
   - Vibe Coding
-description: When maintaining a repository with coding agents, rework usually comes from three gaps: unspoken intent, stale documentation, and layers of indirection that overflow working context.
+description: "When maintaining a repository with coding agents, rework usually comes from three gaps: unspoken intent, stale documentation, and layers of indirection that overflow working context."
 outline: deep
 aside: true
 ---
