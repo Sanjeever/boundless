@@ -338,6 +338,35 @@ hr.head-rule {
   margin-block-start: 16px;
 }
 
+.prompts-page .vp-doc [class*='language-'] pre {
+  overflow-x: hidden;
+}
+
+.prompts-page .vp-doc [class*='language-'] code {
+  width: 100%;
+  padding-right: 64px;
+  font-family: var(--vp-font-family-base);
+  font-size: 15px;
+  line-height: 1.78;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompts-page .vp-doc [class*='language-'] > button.copy {
+  opacity: 0.72;
+}
+
+.prompts-page .vp-doc [class*='language-']:hover > button.copy,
+.prompts-page .vp-doc [class*='language-'] > button.copy:hover,
+.prompts-page .vp-doc [class*='language-'] > button.copy:focus,
+.prompts-page .vp-doc [class*='language-'] > button.copy.copied {
+  opacity: 1;
+}
+
+.prompts-page .vp-doc [class*='language-'] > span.lang {
+  display: none;
+}
+
 .vp-doc img {
   cursor: zoom-in;
   box-shadow: var(--boundless-media-shadow);
