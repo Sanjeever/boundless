@@ -2,7 +2,10 @@ import { type HeadConfig, type TransformContext } from 'vitepress'
 
 // 处理每个页面的元数据
 export function handleHeadMeta(context: TransformContext) {
-  const { description, title, relativePath, frontmatter } = context.pageData
+  const { description, title, frontmatter } = context.pageData
+  const path = context.page
+    .replace(/(^|\/)index\.md$/, '$1')
+    .replace(/\.md$/, '')
 
   const curDesc = description || context.description
   const cover = frontmatter.cover || '/logo.png'
@@ -10,7 +13,7 @@ export function handleHeadMeta(context: TransformContext) {
   // 增加 Twitter 卡片
   const ogUrl: HeadConfig = [
     'meta',
-    { property: 'og:url', content: addBase(relativePath) },
+    { property: 'og:url', content: new URL(path, 'https://sanjeev.top').href },
   ]
   const ogTitle: HeadConfig = ['meta', { property: 'og:title', content: title }]
   const ogDescription: HeadConfig = [
@@ -45,15 +48,6 @@ export function handleHeadMeta(context: TransformContext) {
   const preloadHead: HeadConfig[] = handleFontsPreload(context)
 
   return [...twitterHead, ...preloadHead]
-}
-
-export function addBase(relativePath: string) {
-  const host = 'https://sanjeev.top'
-  if (relativePath.startsWith('/')) {
-    return host + relativePath
-  } else {
-    return host + '/' + relativePath
-  }
 }
 
 export function handleFontsPreload({ assets }: TransformContext) {
