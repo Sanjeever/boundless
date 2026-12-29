@@ -7,8 +7,8 @@ Boundless（无垠）是 Sanjeev 的中英双语个人博客，线上地址为
 <https://github.com/Sanjeever/boundless>。
 
 项目基于 VitePress 2、Vue 3 和 TypeScript，使用 TDesign Vue Next 提供少量交互组件，
-最终构建为静态站点并部署到 Cloudflare Pages。不要把它当作带后端、数据库或独立 SPA
-入口的应用。
+最终通过 Cloudflare Workers Static Assets 托管静态站点。不要把它当作带后端、数据库
+或独立 SPA 入口的应用。
 
 ## 目录与职责
 
@@ -28,8 +28,9 @@ Boundless（无垠）是 Sanjeev 的中英双语个人博客，线上地址为
 - `docs/assets/`：由 VitePress 处理的字体等源码资源。
 - `scripts/sync-album-covers.mjs`：根据 `albums.json` 同步缺失或需要刷新的本地封面。
 - `.agents/skills/`：项目安装的 AI 技能；来源和版本记录在 `skills-lock.json`。
-- `wrangler.toml`：Cloudflare Pages 配置，构建产物目录为 `docs/.vitepress/dist`。
-- `docs/public/_headers`：Cloudflare Pages 静态响应头规则。
+- `wrangler.toml`：Workers Builds 执行 `wrangler deploy` 时，通过 `assets.directory`
+  读取 `docs/.vitepress/dist` 下的静态资源。
+- `docs/public/_headers`：Cloudflare 静态资源响应头规则。
 
 ## 常用命令
 
