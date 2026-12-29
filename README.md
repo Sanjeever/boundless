@@ -29,7 +29,9 @@ pnpm docs:dev
 pnpm docs:build
 ```
 
-将 `docs/.vitepress/dist` 目录部署到任意静态站点托管服务（Cloudflare Pages、Vercel、Netlify 等）。
+构建产物位于 `docs/.vitepress/dist`，包含中英文索引 `/llms.txt`、`/en/llms.txt` 和每页的 Markdown 文件。静态托管时，在页面路径末尾加上 `/index.md` 即可读取，例如 `/about/index.md`。
+
+本站通过 `wrangler.toml` 一起部署静态资源和 `worker.ts`。Worker 根据 `Accept` 请求头选择 HTML 或 Markdown，并在 `Link` 响应头中提供索引和 Markdown 地址。构建后可用 `pnpm dlx wrangler dev --local` 在本地检查内容协商。
 
 ## 目录说明
 
