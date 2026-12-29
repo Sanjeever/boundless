@@ -13,6 +13,7 @@ import {
   generateRssEN,
 } from '../theme/utils/rss'
 import { handleHeadMeta } from '../theme/utils/handleHeadMeta'
+import { writeAgentContent } from '../theme/utils/agentContent'
 import { srcExcludeDrafts } from '../theme/utils/drafts'
 import { search as zhSearch } from './zh'
 
@@ -66,6 +67,7 @@ export default defineConfig({
   buildEnd: async (config: SiteConfig) => {
     createRssFileZH(config)
     createRssFileEN(config)
+    await writeAgentContent(config)
     await writeDeployVersionFile(config)
   },
 
