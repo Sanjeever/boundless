@@ -1,0 +1,9 @@
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: </llms.txt>; rel="index"; hreflang="zh-Hans", </en/llms.txt>; rel="index"; hreflang="en"
+
+/llms.txt
+  Link: </en/llms.txt>; rel="alternate"; hreflang="en", </feed.xml>; rel="alternate"; type="application/rss+xml"
+
+/en/llms.txt
+  Link: </llms.txt>; rel="alternate"; hreflang="zh-Hans", </feed-en.xml>; rel="alternate"; type="application/rss+xml"
