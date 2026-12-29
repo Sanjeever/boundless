@@ -31,7 +31,7 @@ pnpm docs:build
 
 构建产物位于 `docs/.vitepress/dist`，包含中英文索引 `/llms.txt`、`/en/llms.txt` 和每页的 Markdown 文件。静态托管时，在页面路径末尾加上 `/index.md` 即可读取，例如 `/about/index.md`。
 
-本站部署在 Cloudflare Pages。页面地址始终返回 HTML，读取 Markdown 请使用对应的 `/index.md` 地址。构建后可用 `pnpm dlx wrangler pages dev` 在本地预览静态文件和 `docs/public/_headers` 中配置的响应头。
+本站部署在 Cloudflare Pages。页面地址始终返回 HTML，`Link` 响应头提供对应语言的索引和当前页的 Markdown 地址。构建后可用 `pnpm dlx wrangler pages dev` 在本地预览静态文件和 `docs/public/_headers` 中配置的响应头。
 
 ## 目录说明
 

@@ -1,3 +1,45 @@
+/
+  Link: </llms.txt>; rel="index", </index.md>; rel="alternate"; type="text/markdown"
+
+/en/
+  Link: </en/llms.txt>; rel="index", </en/index.md>; rel="alternate"; type="text/markdown"
+
+/posts/:year/:month/:slug
+  Link: </llms.txt>; rel="index", </posts/:year/:month/:slug/index.md>; rel="alternate"; type="text/markdown"
+
+/en/posts/:year/:month/:slug
+  Link: </en/llms.txt>; rel="index", </en/posts/:year/:month/:slug/index.md>; rel="alternate"; type="text/markdown"
+
+/archive
+  Link: </llms.txt>; rel="index", </archive/index.md>; rel="alternate"; type="text/markdown"
+
+/en/archive
+  Link: </en/llms.txt>; rel="index", </en/archive/index.md>; rel="alternate"; type="text/markdown"
+
+/about
+  Link: </llms.txt>; rel="index", </about/index.md>; rel="alternate"; type="text/markdown"
+
+/en/about
+  Link: </en/llms.txt>; rel="index", </en/about/index.md>; rel="alternate"; type="text/markdown"
+
+/projects
+  Link: </llms.txt>; rel="index", </projects/index.md>; rel="alternate"; type="text/markdown"
+
+/en/projects
+  Link: </en/llms.txt>; rel="index", </en/projects/index.md>; rel="alternate"; type="text/markdown"
+
+/albums
+  Link: </llms.txt>; rel="index", </albums/index.md>; rel="alternate"; type="text/markdown"
+
+/en/albums
+  Link: </en/llms.txt>; rel="index", </en/albums/index.md>; rel="alternate"; type="text/markdown"
+
+/prompts
+  Link: </llms.txt>; rel="index", </prompts/index.md>; rel="alternate"; type="text/markdown"
+
+/en/prompts
+  Link: </en/llms.txt>; rel="index", </en/prompts/index.md>; rel="alternate"; type="text/markdown"
+
 /*.md
   Content-Type: text/markdown; charset=utf-8
   Link: </llms.txt>; rel="index"; hreflang="zh-Hans", </en/llms.txt>; rel="index"; hreflang="en"
