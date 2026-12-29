@@ -1,5 +1,7 @@
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { NodeHtmlMarkdown } from 'node-html-markdown'
+import { parse } from 'node-html-parser'
 import {
   createContentLoader,
   createMarkdownRenderer,
@@ -7,7 +9,10 @@ import {
   type MarkdownRenderer,
   type SiteConfig,
 } from 'vitepress'
+import { albums } from '../../data/albums.json'
 import { isDraftUrl } from './drafts'
+
+const converter = new NodeHtmlMarkdown({ ignore: ['svg', 'button', 'hr'] })
 
 function articleMarkdown(md: MarkdownRenderer, { src, url }: ContentData) {
   if (!src) throw new Error(`Missing Markdown source for ${url}`)
@@ -28,13 +33,34 @@ function articleMarkdown(md: MarkdownRenderer, { src, url }: ContentData) {
       /^<(script|style)\b/.test(content)
     ) {
       lines.splice(start, end - start)
-    } else if (/^<figure class="(chart|sim)-frame">/.test(content)) {
-      const caption = content.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)
-      if (!caption) throw new Error(`Missing chart caption for ${url}`)
-      lines.splice(start, end - start, caption[1].trim())
+    } else if (
+      /^<(figure|section|div)\b/.test(content) &&
+      !content.includes('<video')
+    ) {
+      const block = parse(content)
+      block.querySelector('.sim-controls')?.remove()
+      lines.splice(start, end - start, converter.translate(block.innerHTML))
     }
   }
   return lines.slice(heading.map[0]).join('\n').trimEnd() + '\n'
+}
+
+async function writeMarkdown(directory: string, markdown: string) {
+  await mkdir(directory, { recursive: true })
+  await writeFile(join(directory, 'index.md'), markdown)
+}
+
+// 固定页的 Markdown 源文件只有 Vue 组件，正文来自预渲染后的 main。
+async function writeRenderedPage(directory: string) {
+  const html = await readFile(directory + '.html', 'utf8')
+  const main = parse(html).querySelector('main')
+  if (!main) throw new Error(`Missing main element in ${directory}.html`)
+  for (const node of main.querySelectorAll(
+    '.plate-frame, [aria-hidden="true"]'
+  )) {
+    node.remove()
+  }
+  await writeMarkdown(directory, converter.translate(main.innerHTML) + '\n')
 }
 
 async function writeIndex(
@@ -66,9 +92,9 @@ async function writeIndex(
     en
       ? `- [中文文章](${hostname}/llms.txt)`
       : `- [Articles in English](${hostname}/en/llms.txt)`,
-    `- [${en ? 'About' : '关于'}](${base}about)`,
-    `- [${en ? 'Projects' : '项目'}](${base}projects)`,
-    `- [${en ? 'Albums' : '唱片'}](${base}albums)`,
+    `- [${en ? 'About' : '关于'}](${base}about/index.md)`,
+    `- [${en ? 'Projects' : '项目'}](${base}projects/index.md)`,
+    `- [${en ? 'Albums' : '唱片'}](${base}albums/index.md)`,
     `- [${en ? 'Prompts' : '常用提示词'}](${base}prompts/index.md)`,
     '',
     en ? '## Articles' : '## 文章',
@@ -77,6 +103,28 @@ async function writeIndex(
     '',
   ].join('\n')
   const directory = join(outDir, prefix)
+  for (const page of ['about', 'projects']) {
+    await writeRenderedPage(join(directory, page))
+  }
+  const records = [...albums]
+    .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate))
+    .map(
+      ({ title, artist, releaseDate, url }) =>
+        `- [${title}](${url}) · ${artist} · ${releaseDate}`
+    )
+  await writeMarkdown(
+    join(directory, 'albums'),
+    [
+      en ? "# Albums I've Listened To" : '# 听过的专辑',
+      '',
+      ...records,
+      '',
+    ].join('\n')
+  )
+  await writeMarkdown(
+    join(directory, 'archive'),
+    [en ? '# Archive' : '# 文章归档', '', ...posts, ''].join('\n')
+  )
   await writeFile(join(directory, 'llms.txt'), index)
   await writeFile(join(directory, 'index.md'), index)
 }
@@ -96,9 +144,10 @@ export async function writeAgentContent(config: SiteConfig, hostname: string) {
   ).filter(page => !isDraftUrl(page.url))
 
   for (const page of pages) {
-    const directory = join(config.outDir, page.url)
-    await mkdir(directory, { recursive: true })
-    await writeFile(join(directory, 'index.md'), articleMarkdown(md, page))
+    await writeMarkdown(
+      join(config.outDir, page.url),
+      articleMarkdown(md, page)
+    )
   }
   await writeIndex(config.outDir, hostname, '/', pages)
   await writeIndex(config.outDir, hostname, '/en/', pages)

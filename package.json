@@ -20,6 +20,8 @@
     "@types/node": "^20.19.43",
     "feed": "^4.2.2",
     "markdown-it-mathjax3": "^4.3.2",
+    "node-html-markdown": "^2.0.0",
+    "node-html-parser": "^6.1.13",
     "oxfmt": "^0.44.0",
     "sass": "^1.102.0",
     "taze": "^19.16.0",
