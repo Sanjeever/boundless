@@ -1,3 +1,16 @@
 name = "boundless"
+main = "worker.ts"
 compatibility_date = "2025-12-30"
-assets = { directory = "./docs/.vitepress/dist" }
+
+[assets]
+directory = "./docs/.vitepress/dist"
+binding = "ASSETS"
+run_worker_first = [
+  "/", "/en/",
+  "/posts/*", "/en/posts/*",
+  "/archive", "/en/archive",
+  "/about", "/en/about",
+  "/projects", "/en/projects",
+  "/albums", "/en/albums",
+  "/prompts", "/en/prompts",
+]

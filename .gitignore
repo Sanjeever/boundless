@@ -132,6 +132,7 @@ dist
 # vitepress
 docs/.vitepress/dist
 cache
+.wrangler/
 
 # JetBrains IDEs general cache directory
 .idea/
