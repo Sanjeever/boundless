@@ -17,6 +17,8 @@ import { writeAgentContent } from '../theme/utils/agentContent'
 import { srcExcludeDrafts } from '../theme/utils/drafts'
 import { search as zhSearch } from './zh'
 
+const hostname = 'https://sanjeev.top'
+
 function getDeployVersion(): string {
   const commitSha = process.env.CF_PAGES_COMMIT_SHA
 
@@ -40,9 +42,7 @@ export default defineConfig({
   cleanUrls: true,
   ignoreDeadLinks: true,
   srcExclude: srcExcludeDrafts(),
-  sitemap: {
-    hostname: 'https://sanjeev.top',
-  },
+  sitemap: { hostname },
   head: [
     [
       'script',
@@ -67,7 +67,7 @@ export default defineConfig({
   buildEnd: async (config: SiteConfig) => {
     createRssFileZH(config)
     createRssFileEN(config)
-    await writeAgentContent(config)
+    await writeAgentContent(config, hostname)
     await writeDeployVersionFile(config)
   },
 
