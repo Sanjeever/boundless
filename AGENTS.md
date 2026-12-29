@@ -7,7 +7,7 @@ Boundless（无垠）是 Sanjeev 的中英双语个人博客，线上地址为
 <https://github.com/Sanjeever/boundless>。
 
 项目基于 VitePress 2、Vue 3 和 TypeScript，使用 TDesign Vue Next 提供少量交互组件，
-最终构建为静态站点并部署到 Cloudflare。不要把它当作带后端、数据库或独立 SPA
+最终构建为静态站点并部署到 Cloudflare Pages。不要把它当作带后端、数据库或独立 SPA
 入口的应用。
 
 ## 目录与职责
@@ -28,8 +28,8 @@ Boundless（无垠）是 Sanjeev 的中英双语个人博客，线上地址为
 - `docs/assets/`：由 VitePress 处理的字体等源码资源。
 - `scripts/sync-album-covers.mjs`：根据 `albums.json` 同步缺失或需要刷新的本地封面。
 - `.agents/skills/`：项目安装的 AI 技能；来源和版本记录在 `skills-lock.json`。
-- `wrangler.toml`、`worker.ts`：Cloudflare 静态资源部署配置及页面内容协商入口。
-  Worker 从 `docs/.vitepress/dist` 读取构建好的 HTML 和 Markdown。
+- `wrangler.toml`：Cloudflare Pages 配置，构建产物目录为 `docs/.vitepress/dist`。
+- `docs/public/_headers`：Cloudflare Pages 静态响应头规则。
 
 ## 常用命令
 
@@ -147,7 +147,7 @@ aside: true
 - 构建结束会生成中文 `/feed.xml`、英文 `/feed-en.xml`、Sitemap，以及用于检测新部署的
   `/version.json`。这些都是生成物，不要提交 `docs/.vitepress/dist` 或手工编辑生成文件。
 - `agentContent.ts` 生成双语 `llms.txt` 和各页的 `index.md`，排除草稿。新增固定页时，
-  同步检查 Markdown 导出和 `wrangler.toml` 中的 `run_worker_first` 路由。
+  同步检查 Markdown 导出和 `docs/public/_headers` 中的发现链接。
 - RSS 当前各取对应语言最新 5 篇文章，SEO/OG 元数据来自 frontmatter 和
   `handleHeadMeta.ts`。修改文章元数据或内容加载器时，要同时考虑首页、归档、搜索、RSS
   和社交分享卡片。
