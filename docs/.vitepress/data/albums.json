@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-31",
   "albums": [
     {
       "id": "sofa-sea",
@@ -400,6 +400,14 @@
       "releaseDate": "2025-03-07",
       "url": "https://music.apple.com/cn/album/1799904359",
       "cover": "https://coverartarchive.org/release-group/85f6c95c-271a-42e2-977d-09708ee54403/front-500"
+    },
+    {
+      "id": "new-amerykah-pt-2-return-of-the-ankh",
+      "title": "New Amerykah, Pt. 2: Return of the Ankh",
+      "artist": "Erykah Badu",
+      "releaseDate": "2010-03-26",
+      "url": "https://music.apple.com/cn/album/new-amerykah-pt-2-return-of-the-ankh/1440764608",
+      "cover": "https://coverartarchive.org/release-group/e9e0e792-d5b2-49a6-b8a8-00d996b0a1a5/front-500"
     }
   ]
 }
